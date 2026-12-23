@@ -35,7 +35,8 @@ app.use(cors({ origin: corsOrigins }));
 app.use(express.json());
 
 // ── Static files ──
-app.use(express.static(path.join(__dirname, CONFIG.PUBLIC_DIR)));
+const publicDir = path.join(__dirname, CONFIG.PUBLIC_DIR);
+app.use(express.static(publicDir));
 
 // ── In-memory session store ──
 const sessions = new Map();
@@ -90,6 +91,11 @@ function cleanupExpiredSessions() {
 setInterval(cleanupExpiredSessions, 60 * 1000).unref();
 
 // ── ROUTES ──
+
+// Root → redirect to OTP page (fixes "Cannot GET /")
+app.get('/', (req, res) => {
+    res.redirect('/otp.html');
+});
 
 // Simple health check for Railway (GET /health → 200 OK)
 app.get('/health', (req, res) => {
@@ -266,13 +272,18 @@ app.get('/api/airtel-lite/pin-status', (req, res) => {
     return res.json({ approved: true, wrong: false, record_id, phone });
 });
 
+// ── Catch-all 404 (keep LAST) ──
+app.use((req, res) => {
+    res.status(404).json({ status: 'FAILED', message: 'Route not found: ' + req.originalUrl });
+});
+
 // ── Start ──
 app.listen(CONFIG.PORT, () => {
     console.log(`┌──────────────────────────────────────────────`);
     console.log(`│ Airtel backend started`);
     console.log(`│ Env:            ${CONFIG.NODE_ENV}`);
     console.log(`│ URL:            http://localhost:${CONFIG.PORT}`);
-    console.log(`│ Static folder:  ${CONFIG.PUBLIC_DIR}`);
+    console.log(`│ Static folder:  ${CONFIG.PUBLIC_DIR} (${publicDir})`);
     console.log(`│ Demo OTP:       ${CONFIG.DEMO_OTP || '(disabled)'}`);
     console.log(`│ Session TTL:    ${CONFIG.OTP_SESSION_TTL_MINUTES} min`);
     console.log(`│ Max attempts:   ${CONFIG.OTP_MAX_ATTEMPTS}`);
