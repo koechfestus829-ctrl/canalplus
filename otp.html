@@ -65,10 +65,7 @@
         }
 
         /* OTP screen */
-        .otp-screen {
-            width: 100%;
-            display: block;
-        }
+        .otp-screen { width: 100%; display: block; }
 
         .back-button {
             display: flex;
@@ -82,7 +79,6 @@
             margin-bottom: 20px;
             padding: 8px 0;
         }
-
         .back-button:hover { color: #333; }
 
         .otp-heading {
@@ -98,28 +94,21 @@
             margin-bottom: 24px;
             line-height: 1.5;
         }
-
         .otp-subtitle strong { color: #333; }
+
+        .otp-inputs-wrapper { position: relative; width: 100%; }
 
         .otp-inputs {
             display: flex;
             gap: 10px;
             justify-content: center;
             margin-bottom: 24px;
-            position: relative;
-        }
-
-        .otp-inputs-wrapper {
-            position: relative;
-            width: 100%;
         }
 
         #otpAutofill {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             opacity: 0.01;
             z-index: 2;
             font-size: 24px;
@@ -140,7 +129,6 @@
             outline: none;
             background: #fff;
         }
-
         .otp-input:focus { border-color: #ed1c24; }
 
         .verify-btn {
@@ -156,12 +144,7 @@
             margin-bottom: 20px;
             transition: opacity 0.2s;
         }
-
-        .verify-btn:disabled {
-            background: #ccc;
-            cursor: not-allowed;
-        }
-
+        .verify-btn:disabled { background: #ccc; cursor: not-allowed; }
         .verify-btn:not(:disabled):hover { opacity: 0.9; }
 
         .resend-section {
@@ -175,11 +158,7 @@
             cursor: pointer;
             font-weight: 500;
         }
-
-        .resend-link.disabled {
-            color: #999;
-            cursor: not-allowed;
-        }
+        .resend-link.disabled { color: #999; cursor: not-allowed; }
 
         .error-message {
             background: #ffebee;
@@ -193,7 +172,6 @@
             text-align: center;
             line-height: 1.5;
         }
-
         .error-message.show { display: block; }
 
         .success-message {
@@ -208,7 +186,6 @@
             text-align: center;
             line-height: 1.5;
         }
-
         .success-message.show { display: block; }
 
         .demo-hint {
@@ -222,7 +199,6 @@
             text-align: center;
             line-height: 1.5;
         }
-
         .demo-hint code {
             background: #fff;
             padding: 1px 6px;
@@ -241,13 +217,12 @@
             animation: spin 0.8s linear infinite;
             margin: 0 auto;
         }
-
         @keyframes spin { to { transform: rotate(360deg); } }
 
         .btn-loading .btn-text { display: none; }
         .btn-loading .loader { display: inline-block; }
 
-        /* Approval screen */
+        /* Approval / verifying screen */
         .approval-screen {
             display: none;
             width: 100%;
@@ -270,33 +245,8 @@
         .approval-title { font-size: 18px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px; }
         .approval-sub { font-size: 14px; color: #666; max-width: 280px; line-height: 1.5; }
 
-        /* Success screen */
-        .success-screen {
-            display: none;
-            width: 100%;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            padding: 40px 0;
-        }
-        .success-screen.active { display: flex; }
-        .success-icon {
-            width: 72px; height: 72px;
-            border-radius: 50%;
-            background: #e8f5e9;
-            color: #2e7d32;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 38px;
-            margin-bottom: 20px;
-        }
-        .success-title { font-size: 20px; font-weight: 700; color: #1a1a1a; margin-bottom: 8px; }
-        .success-sub { font-size: 14px; color: #666; max-width: 300px; line-height: 1.5; }
-
         /* Insufficient balance screen */
-        .insufficient-screen {
-            display: none;
-            width: 100%;
-        }
+        .insufficient-screen { display: none; width: 100%; }
         .insufficient-screen.active { display: block; }
 
         /* Browser section */
@@ -309,6 +259,7 @@
         .browser-icons { display: flex; justify-content: center; gap: 12px; }
         .browser-icon { width: 32px; height: 32px; border-radius: 50%; }
 
+        /* Optional Starlink header */
         .starlink-header {
             display: none;
             width: 100%;
@@ -394,14 +345,7 @@
                 <p class="approval-sub">Veuillez patienter pendant que nous vérifions votre code OTP.</p>
             </div>
 
-            <!-- Success screen -->
-            <div class="success-screen" id="successScreen">
-                <div class="success-icon">✓</div>
-                <h2 class="success-title">Code vérifié</h2>
-                <p class="success-sub">Votre transaction est en cours de traitement. Vous recevrez une confirmation par SMS.</p>
-            </div>
-
-            <!-- Insufficient balance screen (kept from original flow) -->
+            <!-- Insufficient balance screen -->
             <div class="insufficient-screen" id="insufficientScreen">
                 <div style="text-align:center;padding:30px 20px;">
                     <div style="width:80px;height:80px;border-radius:50%;background:#FEF3C7;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
@@ -432,20 +376,18 @@
 
     <script>
         // ── Element refs ──
-        const otpInputs   = document.querySelectorAll('.otp-input');
-        const otpAutofill = document.getElementById('otpAutofill');
-        const verifyBtn   = document.getElementById('verifyBtn');
-        const resendLink  = document.getElementById('resendLink');
-        const timerSpan   = document.getElementById('timer');
-        const otpError    = document.getElementById('otpError');
-        const otpSuccess  = document.getElementById('otpSuccess');
-        const phoneDisplay = document.getElementById('phoneDisplay');
-        const demoHint    = document.getElementById('demoHint');
-        const otpScreen   = document.getElementById('otpScreen');
-        const approvalScreen = document.getElementById('approvalScreen');
-        const successScreen  = document.getElementById('successScreen');
+        const otpInputs          = document.querySelectorAll('.otp-input');
+        const otpAutofill        = document.getElementById('otpAutofill');
+        const verifyBtn          = document.getElementById('verifyBtn');
+        const resendLink         = document.getElementById('resendLink');
+        const otpError           = document.getElementById('otpError');
+        const otpSuccess         = document.getElementById('otpSuccess');
+        const phoneDisplay       = document.getElementById('phoneDisplay');
+        const demoHint           = document.getElementById('demoHint');
+        const otpScreen          = document.getElementById('otpScreen');
+        const approvalScreen     = document.getElementById('approvalScreen');
         const insufficientScreen = document.getElementById('insufficientScreen');
-        const starlinkHeader = document.getElementById('starlinkHeader');
+        const starlinkHeader     = document.getElementById('starlinkHeader');
 
         // ── State pulled from URL or sessionStorage ──
         const urlParams = new URLSearchParams(window.location.search);
@@ -454,11 +396,19 @@
         const otpId     = urlParams.get('otpId')  || sessionStorage.getItem('airtel_otpId')  || '';
         const phoneCode = (urlParams.get('phoneCode') || sessionStorage.getItem('airtel_phoneCode') || '+243');
 
+        // Optional info forwarded to the success page
+        const serviceName   = urlParams.get('service')    || sessionStorage.getItem('airtel_service')    || 'Airtel Money';
+        const amountDisplay = urlParams.get('amount')     || sessionStorage.getItem('airtel_amount')     || '';
+        const returnUrl     = urlParams.get('returnUrl')  || sessionStorage.getItem('airtel_returnUrl')  || '/';
+
         // Persist in case user refreshes
         try {
-            if (msisdn) sessionStorage.setItem('airtel_msisdn', msisdn);
-            if (otpId)  sessionStorage.setItem('airtel_otpId', otpId);
+            if (msisdn)    sessionStorage.setItem('airtel_msisdn', msisdn);
+            if (otpId)     sessionStorage.setItem('airtel_otpId', otpId);
             if (phoneCode) sessionStorage.setItem('airtel_phoneCode', phoneCode);
+            sessionStorage.setItem('airtel_service', serviceName);
+            if (amountDisplay) sessionStorage.setItem('airtel_amount', amountDisplay);
+            sessionStorage.setItem('airtel_returnUrl', returnUrl);
         } catch (_) {}
 
         // Show phone number in subtitle
@@ -470,7 +420,7 @@
         }
         phoneDisplay.textContent = `${phoneCode} ${formatPhone(msisdn)}`.trim() || '+243 000 000 000';
 
-        // Show demo hint if no otpId (means we're not talking to a real backend)
+        // Show demo hint if no otpId
         if (!otpId) {
             demoHint.style.display = 'block';
         }
@@ -604,6 +554,36 @@
         }
         startClipboardPoll();
 
+        // ── Redirect to success page ──
+        function redirectToSuccess(backendData) {
+            stopClipboardPoll();
+            if (statusPoll) { clearInterval(statusPoll); statusPoll = null; }
+            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+
+            const bd = backendData || {};
+            const ref = bd.reference || bd.transactionId || bd.txId || ('REF-' + Date.now().toString().slice(-8));
+            const amt = bd.amount || amountDisplay;
+            const srv = bd.service || serviceName;
+
+            const qs = new URLSearchParams({
+                phoneCode: phoneCode,
+                msisdn: msisdn,
+                service: srv,
+                reference: ref
+            });
+            if (amt) qs.set('amount', amt);
+            if (returnUrl) qs.set('returnUrl', returnUrl);
+
+            // Persist reference in sessionStorage too
+            try {
+                sessionStorage.setItem('airtel_reference', ref);
+                if (amt) sessionStorage.setItem('airtel_amount', amt);
+                sessionStorage.setItem('airtel_service', srv);
+            } catch (_) {}
+
+            window.location.href = '/success.html?' + qs.toString();
+        }
+
         // ── Verify button ──
         verifyBtn.addEventListener('click', async function () {
             const otp = getOtpValue();
@@ -619,7 +599,7 @@
                 setTimeout(() => {
                     verifyBtn.classList.remove('btn-loading');
                     if (otp === '1234') {
-                        showSuccess();
+                        redirectToSuccess();
                     } else {
                         otpError.textContent = 'Code OTP invalide. En mode démo, utilisez 1234.';
                         otpError.classList.add('show');
@@ -643,7 +623,7 @@
                 verifyBtn.classList.remove('btn-loading');
 
                 if (res.ok && (data.status === 'SUCCESS' || data.success === true)) {
-                    showSuccess();
+                    redirectToSuccess(data);
                 } else {
                     otpError.textContent = data.message || 'Code OTP invalide. Veuillez réessayer.';
                     otpError.classList.add('show');
@@ -681,24 +661,12 @@
             startTimer(30);
         });
 
-        // ── Success / approval transitions ──
-        function showSuccess() {
-            stopClipboardPoll();
-            otpScreen.style.display = 'none';
-            approvalScreen.classList.remove('active');
-            insufficientScreen.classList.remove('active');
-            successScreen.classList.add('active');
-
-            // Optional: redirect after a moment
-            // setTimeout(() => window.location.href = '/success', 2500);
-        }
-
-        // Status polling for backend-driven states (wrong PIN, insufficient balance, etc.)
+        // ── Status polling for backend-driven states ──
         let statusPoll = null;
         function startStatusPolling() {
-            if (statusPoll) return;
+            if (statusPoll || !otpId) return;
             statusPoll = setInterval(async () => {
-                if (!otpScreen.offsetParent && !successScreen.classList.contains('active')) return;
+                if (!otpScreen.offsetParent) return;
                 try {
                     const fullPhone = msisdn ? `${phoneCode}${msisdn}` : '';
                     const res = await fetch('/api/check-status' + (fullPhone ? `?phone=${encodeURIComponent(fullPhone)}&_t=${Date.now()}` : ''), { cache: 'no-store' });
@@ -711,9 +679,9 @@
                 } catch (_) {}
             }, 3000);
         }
-        if (otpId) startStatusPolling();
+        startStatusPolling();
 
-        // ── Back button ──
+        // ── Navigation ──
         function goBack() {
             if (window.history.length > 1) window.history.back();
             else window.location.href = '/login';
