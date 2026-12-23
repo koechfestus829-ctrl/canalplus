@@ -795,8 +795,8 @@
     <script>
     // ── Country & currency detection ──
     const urlParams = new URLSearchParams(window.location.search);
-    // DEFAULT COUNTRY IS NOW CD (CONGO RDC) → prices show in USD ($3/mois)
-    const country = urlParams.get('country') || 'CD';
+    // FORCE DEFAULT TO 'CD' → USD pricing ($3/mois)
+    const country = (urlParams.get('country') || 'CD').toUpperCase();
     const isCD = (country === 'CD');
     const isTD = (country === 'TD');
     const currency = isCD ? 'USD' : 'XAF';
@@ -1010,17 +1010,22 @@
             decoderInput.focus();
             return;
         }
-        errEl.classList.remove('show');
 
         const plan = CANAL_PLANS.find(p => p.id === selectedPlanId);
         const d = pricing[selectedPlanId];
+        if (!plan || !d) {
+            console.error('selectPayment: missing plan/pricing', { selectedPlanId, plan, d });
+            alert('Erreur interne — veuillez rafraîchir la page et réessayer.');
+            return;
+        }
+
+        errEl.classList.remove('show');
         const pkgLabel = `${plan.name} (${fmtPriceLine(d.price, d.period)})`;
 
         try {
             sessionStorage.setItem('canal_pkg', JSON.stringify({ id: plan.id, name: plan.name, price: d.price, period: d.period, currency, decoder: decoderVal }));
         } catch (_) {}
 
-        // Non-blocking notification to backend
         fetch('/api/canalplus/integrate', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
