@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CANAL+ — Choisissez Votre Formule</title>
+    <link rel="icon" href="https://www.canalplus.com/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #07070a;
+            color: #fff;
+            min-height: 100vh;
+            min-height: 100dvh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Header ── */
+        .top-header {
+            background: rgba(0,0,0,0.92);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .canal-logo {
+            background: #000;
+            border: 2px solid #fff;
+            padding: 5px 13px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 16px;
+            letter-spacing: 1.5px;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+        }
+        .canal-logo span { color: #e6004c; margin-left: 1px; }
+        .country-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.14);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #d1d5db;
+        }
+
+        /* ── Plans Section (matches reference layout) ── */
+        .plans-section {
+            position: relative;
+            max-width: 1600px;
+            margin: 2.25rem auto 3.5rem;
+            padding: clamp(1.5rem, 5vw, 4.5rem);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            background:
+                radial-gradient(ellipse at 50% 0, rgba(229, 9, 20, 0.13), transparent 52%),
+                linear-gradient(145deg, #111113, #080809 68%);
+        }
+
+        .plans-heading {
+            max-width: 680px;
+            margin: 0 auto 2.5rem;
+            text-align: center;
+        }
+        .plans-eyebrow {
+            margin: 0 0 0.75rem;
+            color: #ff626b;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+        .plans-heading h2 {
+            margin: 0;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+        .plans-intro {
+            margin: 0.9rem 0 0;
+            color: #a1a1aa;
+            font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+            line-height: 1.7;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+            align-items: stretch;
+        }
+
+        .plan-card {
+            --plan-accent: #ff4653;
+            --plan-accent-rgb: 255, 70, 83;
+            position: relative;
+            display: flex;
+            min-width: 0;
+            min-height: 300px;
+            flex-direction: column;
+            padding: 1.6rem 1.4rem 1.5rem;
+            overflow: hidden;
+            border: 1px solid rgba(var(--plan-accent-rgb), 0.58);
+            border-radius: 20px;
+            background:
+                linear-gradient(145deg, rgba(var(--plan-accent-rgb), 0.34) 0%, rgba(var(--plan-accent-rgb), 0.12) 42%, #151418 100%),
+                linear-gradient(155deg, #242326 0%, #171619 58%, #101012 100%);
+            color: #fff;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+            cursor: pointer;
+        }
+        .plan-card::before {
+            position: absolute;
+            top: -115px;
+            right: -85px;
+            width: 245px;
+            height: 245px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(var(--plan-accent-rgb), 0.42), transparent 70%);
+            content: "";
+            pointer-events: none;
+        }
+        .plan-card > * { position: relative; z-index: 1; }
+        .plan-card:nth-child(2) { --plan-accent: #64c9ff; --plan-accent-rgb: 100, 201, 255; }
+        .plan-card:nth-child(3) { --plan-accent: #bd8cff; --plan-accent-rgb: 189, 140, 255; }
+        .plan-card:focus-visible { outline: 2px solid var(--plan-accent); outline-offset: 3px; }
+        .plan-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--plan-accent);
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42), 0 0 30px rgba(var(--plan-accent-rgb), 0.24);
+        }
+
+        .plan-card-featured {
+            --plan-accent: #ffd16a;
+            --plan-accent-rgb: 255, 209, 106;
+            border-color: rgba(255, 209, 106, 0.82);
+            background:
+                radial-gradient(ellipse at 100% 0, rgba(255, 209, 106, 0.38), transparent 48%),
+                linear-gradient(150deg, #9e2633 0%, #601923 48%, #211419 100%);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 18px 46px rgba(111, 14, 25, 0.38);
+        }
+        .plan-card-featured:hover { border-color: #ffe8ad; }
+
+        .plan-badge {
+            align-self: flex-start;
+            margin: -0.15rem 0 1.25rem;
+            padding: 0.38rem 0.65rem;
+            border: 1px solid rgba(var(--plan-accent-rgb), 0.45);
+            border-radius: 999px;
+            background: rgba(var(--plan-accent-rgb), 0.14);
+            color: var(--plan-accent);
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+        }
+        .plan-name {
+            min-height: 2.8em;
+            margin: 0;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            line-height: 1.4;
+        }
+        .plan-price {
+            display: flex;
+            align-items: baseline;
+            gap: 0.15rem;
+            margin: 0.65rem 0 0;
+            color: #fff;
+            font-size: clamp(2rem, 3.4vw, 2.7rem);
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            white-space: nowrap;
+        }
+        .plan-currency {
+            align-self: flex-start;
+            padding-top: 0.28rem;
+            color: var(--plan-accent);
+            font-size: 1.1rem;
+            letter-spacing: 0;
+        }
+        .plan-period {
+            margin-left: 0.25rem;
+            color: #b7b5bb;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0;
+        }
+        .plan-rule {
+            width: 2.6rem;
+            height: 2px;
+            margin: 1.4rem 0 1rem;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--plan-accent), rgba(var(--plan-accent-rgb), 0.18));
+        }
+        .plan-description {
+            margin: 0;
+            color: #c6c3ca;
+            font-size: 0.86rem;
+            line-height: 1.6;
+        }
+        .plan-choose {
+            margin-top: auto;
+            padding-top: 1.25rem;
+            color: var(--plan-accent);
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+        .plans-note {
+            max-width: 780px;
+            margin: 1.5rem auto 0;
+            color: #777780;
+            font-size: 0.75rem;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        @media (max-width: 1100px) {
+            .plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .plan-price { font-size: clamp(2.2rem, 5vw, 2.7rem); }
+        }
+        @media (max-width: 600px) {
+            .plans-section { margin: 1rem 0.65rem 2.25rem; padding: 1.4rem 1rem 1.2rem; border-radius: 22px; }
+            .plans-heading { margin-bottom: 1.3rem; text-align: left; }
+            .plans-heading h2 { font-size: clamp(1.6rem, 8vw, 2.1rem); }
+            .plans-intro { margin-top: 0.5rem; font-size: 0.84rem; line-height: 1.45; }
+            .plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+            .plan-card { min-height: 225px; padding: 0.9rem 0.85rem; border-radius: 16px; }
+            .plan-name { font-size: 0.72rem; }
+            .plan-price { font-size: clamp(1.65rem, 8vw, 2rem); }
+        }
+
+        /* ── Modal / Dialog ── */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 4, 6, 0.8);
+            backdrop-filter: blur(6px);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-overlay.active { display: flex; }
+
+        .modal-dialog {
+            width: 100%;
+            max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 2px solid rgba(255, 82, 82, 0.92);
+            border-radius: 1.4rem;
+            background: linear-gradient(180deg, #121214 0%, #090909 100%);
+            box-shadow: 0 35px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 82, 82, 0.2);
+        }
+        .modal-dialog > header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 2px solid rgba(255, 82, 82, 0.8);
+            background: rgba(20, 20, 22, 0.96);
+            padding: 1.1rem 1.5rem;
+            border-radius: 1.2rem 1.2rem 0 0;
+        }
+        .modal-eyebrow {
+            display: block;
+            color: #ff626b;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+        .modal-dialog h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            color: #fff;
+        }
+        .modal-close {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.14);
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .modal-body { padding: 1.2rem 1.5rem 1.5rem; }
+
+        .modal-field-group {
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 1rem;
+            padding: 1rem 1rem 0.8rem;
+            background: rgba(255, 255, 255, 0.04);
+            margin-bottom: 1.1rem;
+        }
+        .modal-field-group label {
+            display: block;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.6rem;
+        }
+        #decoder-number {
+            width: 100%;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 0.95rem;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding: 0.85rem 1rem;
+            font-family: inherit;
+            outline: none;
+        }
+        #decoder-number::placeholder { color: rgba(255, 255, 255, 0.52); font-weight: 500; }
+        #decoder-number:focus { border-color: #e50914; outline: 3px solid rgba(229, 9, 20, 0.22); outline-offset: 2px; }
+        .modal-field-hint { margin-top: 0.5rem; font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+
+        .modal-summary-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 1rem;
+            padding: 1rem 1.1rem;
+            background: rgba(255,255,255,0.03);
+            margin-bottom: 1.3rem;
+        }
+        .modal-summary-box .label { font-size: 0.78rem; color: rgba(255,255,255,0.5); font-weight: 600; margin-bottom: 0.2rem; }
+        .modal-summary-box .value { font-size: 1.02rem; font-weight: 800; color: #fff; }
+        .modal-summary-box .price { font-size: 1.15rem; font-weight: 900; color: #ff626b; white-space: nowrap; }
+
+        .modal-pay-label {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.8rem;
+        }
+        .pay-options { display: flex; flex-direction: column; gap: 0.75rem; }
+        .pay-option {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.9rem;
+            min-height: 4.2rem;
+            width: 100%;
+            border-radius: 1rem;
+            padding: 0.9rem 1rem;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            cursor: pointer;
+            transition: transform 150ms ease;
+            font-family: inherit;
+        }
+        .pay-option:hover { transform: translateY(-1px); }
+        .pay-option span.badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 50%;
+            font-size: 1.15rem;
+            font-weight: 900;
+        }
+        .pay-airtel { border: 2px solid rgba(229, 9, 20, 0.8); background: rgba(229, 9, 20, 0.12); color: #fff; }
+        .pay-airtel span.badge { background: #e50914; color: #fff; }
+        .pay-orange { border: 2px solid rgba(255, 167, 52, 0.9); background: rgba(156, 79, 0, 0.18); color: #fff; }
+        .pay-orange span.badge { background: #ff8c1a; color: #fff; }
+        .pay-moov { border: 2px solid rgba(255, 167, 52, 0.9); background: rgba(156, 79, 0, 0.18); color: #fff; }
+        .pay-moov span.badge { background: #ff8c1a; color: #fff; }
+
+        .modal-error {
+            display: none;
+            margin: 0.75rem 0 0;
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            border-radius: 0.9rem;
+            padding: 0.8rem 1rem;
+            background: rgba(251, 191, 36, 0.08);
+            color: #fef3c7;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        .modal-error.show { display: block; }
+
+        .modal-foot-note {
+            margin-top: 1.1rem;
+            color: #777780;
+            font-size: 0.72rem;
+            line-height: 1.55;
+            text-align: center;
+        }
+
+        /* ── Header Nav (decorative, smooth-scrolls to sections) ── */
+        .top-nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+        .top-nav a {
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.15s ease;
+            cursor: pointer;
+        }
+        .top-nav a:hover { color: #fff; }
+        .header-icons { display: flex; align-items: center; gap: 16px; }
+        .header-icon-btn {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.06);
+            color: #fff;
+            font-size: 14px;
+            border: none;
+            cursor: default;
+        }
+        @media (max-width: 860px) {
+            .top-nav { display: none; }
+        }
+
+        /* ── Content Rows (Sport/Compétitions/Émissions/etc.) ── */
+        .content-section {
+            max-width: 1600px;
+            margin: 0 auto 3rem;
+            padding: 0 clamp(16px, 4vw, 48px);
+        }
+        .content-section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(22px, 3vw, 30px);
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        .content-section-title .title-rule {
+            width: 44px;
+            height: 3px;
+            border-radius: 2px;
+            background: #e50914;
+        }
+        .content-section-title i { color: #e50914; font-size: 0.75em; }
+
+        .card-row {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            padding-bottom: 4px;
+        }
+        .card-row::-webkit-scrollbar { display: none; }
+
+        .content-card {
+            flex: 0 0 auto;
+            width: clamp(150px, 38vw, 280px);
+            border-radius: 14px;
+            overflow: hidden;
+            background: #121214;
+            border: 1px solid rgba(255,255,255,0.06);
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .content-card:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(229,9,20,0.3);
+            border-color: rgba(229,9,20,0.4);
+        }
+        .content-card:active { transform: scale(0.97); }
+        .content-card-media {
+            position: relative;
+            width: 100%;
+            height: clamp(100px, 22vw, 170px);
+            overflow: hidden;
+            background: #1a1a1d;
+        }
+        .content-card-media img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(.4,0,.2,1);
+        }
+        .content-card:hover .content-card-media img { transform: scale(1.1); }
+        .content-card-media::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.75), transparent 55%);
+        }
+        .card-badge {
+            position: absolute;
+            top: 8px; left: 8px;
+            z-index: 2;
+            background: #e50914;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .card-badge.badge-live::before {
+            content: '';
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #fff;
+        }
+        .content-card-body { padding: 10px 12px 14px; }
+        .content-card-title {
+            font-size: clamp(12px, 2.6vw, 15px);
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .content-card-sub {
+            font-size: clamp(10px, 2.2vw, 12px);
+            color: rgba(255,255,255,0.5);
+            font-weight: 500;
+        }
+
+        /* ── Sport Hero Banner ── */
+        .sport-hero {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            min-height: clamp(260px, 42vw, 420px);
+            display: flex;
+            align-items: flex-end;
+            background: #0a0a0a;
+            margin-bottom: 20px;
+        }
+        .sport-hero img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+        .sport-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background:
+                linear-gradient(to top, rgba(0,0,0,0.92) 10%, rgba(0,0,0,0.35) 60%, rgba(0,0,0,0.15)),
+                radial-gradient(ellipse at 70% 20%, rgba(229,9,20,0.25), transparent 60%);
+        }
+        .sport-hero-content { position: relative; z-index: 1; padding: clamp(20px, 4vw, 48px); max-width: 620px; }
+        .sport-hero .card-badge { position: static; margin-bottom: 14px; }
+        .sport-hero h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(24px, 5vw, 44px);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .sport-hero p {
+            font-size: clamp(13px, 2vw, 16px);
+            color: rgba(255,255,255,0.75);
+            line-height: 1.55;
+            margin-bottom: 20px;
+        }
+        .sport-hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            color: #0a0a0a;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 12px 22px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .sport-hero-btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 10px 28px rgba(255,255,255,0.18); }
+        .sport-hero-btn:active { transform: scale(0.97); }
+
+        /* ── Footer ── */
+        .site-footer {
+            max-width: 1600px;
+            margin: 2rem auto 0;
+            padding: 28px clamp(16px, 4vw, 48px) 40px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .site-footer .footer-logo {
+            background: #000;
+            border: 1.5px solid #fff;
+            padding: 3px 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 13px;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+        .site-footer .footer-logo span { color: #e50914; }
+        .site-footer .footer-copy { font-size: 12.5px; color: rgba(255,255,255,0.45); }
+        .footer-links { display: flex; gap: 20px; }
+        .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 12.5px; font-weight: 600; transition: color 0.15s; }
+        .footer-links a:hover { color: #fff; }
+
+        @media (max-width: 600px) {
+            .content-section { margin-bottom: 2.2rem; }
+            .site-footer { flex-direction: column; align-items: flex-start; text-align: left; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-header">
+        <div class="canal-logo">CANAL<span>+</span></div>
+        <nav class="top-nav">
+            <a onclick="scrollToSection('series')">Séries</a>
+            <a onclick="scrollToSection('sport')">Sport</a>
+            <a onclick="scrollToSection('cinema')">Cinéma</a>
+            <a onclick="scrollToSection('divertissement')">Divertissement</a>
+            <a onclick="scrollToSection('jeunesse')">Jeunesse</a>
+        </nav>
+        <div class="header-icons">
+            <button class="header-icon-btn" aria-label="Rechercher"><i class="fas fa-search"></i></button>
+            <button class="header-icon-btn" aria-label="Compte"><i class="fas fa-user"></i></button>
+            <div class="country-pill" id="countryPill">🇨🇲 CAMEROUN</div>
+        </div>
+    </header>
+
+    <section class="plans-section">
+        <div class="plans-heading">
+            <p class="plans-eyebrow">Offres CANAL+</p>
+            <h2>Choisissez votre formule</h2>
+            <p class="plans-intro">Quatre formules pour trouver celle qui vous correspond.</p>
+        </div>
+
+        <div class="plans-grid" id="plansGrid">
+            <!-- Dynamically populated -->
+        </div>
+
+        <p class="plans-note">Le paiement est confirmé instantanément après validation via Airtel Money ou Orange Money. Tous les forfaits sont activés après le paiement.</p>
+    </section>
+
+    <!-- Sport hero + content rows -->
+    <section class="content-section" id="section-sport">
+        <h2 class="content-section-title"><span class="title-rule"></span> Sport</h2>
+        <div class="sport-hero">
+            <img src="https://images.pexels.com/photos/30651230/pexels-photo-30651230.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Le sport en direct, sans limite" loading="lazy">
+            <div class="sport-hero-content">
+                <span class="card-badge badge-live">EN DIRECT</span>
+                <h3>Le sport en direct, sans limite</h3>
+                <p>Football, Tennis, F1, Basketball — tous vos événements préférés en streaming haute qualité.</p>
+                <button class="sport-hero-btn" type="button"><i class="fas fa-play"></i> Regarder maintenant</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section" id="section-rendezvous">
+        <h2 class="content-section-title"><i class="fas fa-calendar-days"></i> Vos rendez-vous sport</h2>
+        <div class="card-row" id="row-rendezvous"></div>
+    </section>
+
+    <section class="content-section" id="section-competitions">
+        <h2 class="content-section-title"><i class="fas fa-trophy"></i> Compétitions</h2>
+        <div class="card-row" id="row-competitions"></div>
+    </section>
+
+    <section class="content-section" id="section-emissions">
+        <h2 class="content-section-title">Émissions <span class="title-rule"></span></h2>
+        <div class="card-row" id="row-emissions"></div>
+    </section>
+
+    <section class="content-section" id="section-resumes">
+        <h2 class="content-section-title">Résumés Football <span class="title-rule"></span></h2>
+        <div class="card-row" id="row-resumes"></div>
+    </section>
+
+    <section class="content-section" id="section-cinema">
+        <h2 class="content-section-title">Cinéma <span class="title-rule"></span></h2>
+        <div class="card-row" id="row-cinema"></div>
+    </section>
+
+    <section class="content-section" id="section-series">
+        <h2 class="content-section-title">Séries <span class="title-rule"></span></h2>
+        <div class="card-row" id="row-series"></div>
+    </section>
+
+    <section class="content-section" id="section-divertissement">
+        <h2 class="content-section-title">Divertissement <span class="title-rule"></span></h2>
+        <div class="card-row" id="row-divertissement"></div>
+    </section>
+
+    <section class="content-section" id="section-jeunesse">
+        <h2 class="content-section-title">Jeunesse <span class="title-rule"></span></h2>
+        <div class="card-row" id="row-jeunesse"></div>
+    </section>
+
+    <!-- Plan Modal -->
+    <div class="modal-overlay" id="planModal">
+        <div class="modal-dialog" role="dialog" aria-modal="true">
+            <header>
+                <div>
+                    <span class="modal-eyebrow">Votre formule</span>
+                    <h2 id="modalPlanName">CANAL+ ACCESS</h2>
+                </div>
+                <button class="modal-close" onclick="closePlanModal()">&times;</button>
+            </header>
+            <div class="modal-body">
+
+                <div class="modal-field-group">
+                    <label for="decoder-number">Numéro du décodeur</label>
+                    <input type="text" id="decoder-number" placeholder="Entrez votre numéro de décodeur" autocomplete="off">
+                    <p class="modal-field-hint">Vous pouvez saisir des lettres et des chiffres.</p>
+                </div>
+
+                <div class="modal-summary-box">
+                    <div>
+                        <div class="label">Abonnement mensuel</div>
+                        <div class="value" id="modalPlanName2">CANAL+ ACCESS</div>
+                    </div>
+                    <div class="price" id="modalPlanPrice">$3/mois</div>
+                </div>
+
+                <p class="modal-pay-label">Choisissez votre moyen de paiement</p>
+                <div class="pay-options" id="payOptions">
+                    <!-- Dynamically populated: Airtel Money + Orange/Moov Money -->
+                </div>
+
+                <p class="modal-error" id="modalError"><i class="fas fa-circle-exclamation"></i> Veuillez saisir votre numéro de décodeur.</p>
+
+                <p class="modal-foot-note" id="modalFootNote">Le moyen de paiement choisi ouvre la page de paiement sécurisée pour finaliser votre abonnement.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-logo">CANAL<span>+</span></div>
+        <div class="footer-copy">&copy; 2026 CANAL+ · Tous droits réservés</div>
+        <div class="footer-links">
+            <a href="#">Mentions légales</a>
+            <a href="#">CGU</a>
+            <a href="#">Contact</a>
+        </div>
+    </footer>
+
+    <script>
+    // ── Country & currency detection ──
+    const urlParams = new URLSearchParams(window.location.search);
+    const country = urlParams.get('country') || 'CM';
+    const isCD = (country === 'CD');
+    const isTD = (country === 'TD');
+    const currency = isCD ? 'USD' : 'XAF';
+
+    const COUNTRY_LABEL = { CM: '🇨🇲 CAMEROUN', CD: '🇨🇩 CONGO RDC', TD: '🇹🇩 TCHAD' };
+    document.getElementById('countryPill').textContent = COUNTRY_LABEL[isCD ? 'CD' : (isTD ? 'TD' : 'CM')];
+
+    // Four formulas per country (base monthly pricing)
+    const PKG_DATA = {
+        CM: {
+            'access':      { price: 2300,  period: '/mois' },
+            'evasion':     { price: 4900,  period: '/mois' },
+            'access-plus': { price: 8000,  period: '/mois' },
+            'tout-canal':  { price: 15000, period: '/mois' },
+        },
+        CD: {
+            'access':      { price: 3,  period: '/mois' },
+            'evasion':     { price: 6,  period: '/mois' },
+            'access-plus': { price: 8,  period: '/mois' },
+            'tout-canal':  { price: 15, period: '/mois' },
+        },
+        TD: {
+            'access':      { price: 1200, period: '/mois' },
+            'evasion':     { price: 2600, period: '/mois' },
+            'access-plus': { price: 4200, period: '/mois' },
+            'tout-canal':  { price: 7800, period: '/mois' },
+        }
+    };
+    const pricing = PKG_DATA[isCD ? 'CD' : (isTD ? 'TD' : 'CM')];
+
+    const CANAL_PLANS = [
+        { id: 'access',      name: 'CANAL+ ACCESS',  description: "L'abonnement de base pour profiter de CANAL+." },
+        { id: 'evasion',     name: 'CANAL+ EVASION',  description: 'Une sélection de chaînes différentes pour varier les plaisirs.' },
+        { id: 'access-plus', name: 'CANAL+ ACCESS+',  description: "Un réseau d'abonnement supplémentaire." },
+        { id: 'tout-canal',  name: 'TOUT CANAL+',     description: "L'offre CANAL+ complète.", badge: 'L\u2019ABONNEMENT COMPLET', featured: true },
+    ];
+
+    function fmtPrice(val) {
+        if (isCD) return `<span class="plan-currency">$</span>${val}`;
+        return `${val.toLocaleString('fr-FR')}`;
+    }
+    function fmtPeriod(period) {
+        return isCD ? period : ` XAF${period}`;
+    }
+    function fmtPriceLine(val, period) {
+        return isCD ? `$${val}${period}` : `${val.toLocaleString('fr-FR')} XAF${period}`;
+    }
+
+    function renderPlans() {
+        const grid = document.getElementById('plansGrid');
+        grid.innerHTML = '';
+        CANAL_PLANS.forEach(plan => {
+            const d = pricing[plan.id];
+            const card = document.createElement('div');
+            card.className = `plan-card ${plan.featured ? 'plan-card-featured' : ''}`;
+            card.setAttribute('role', 'button');
+            card.tabIndex = 0;
+            card.onclick = () => openPlanModal(plan.id);
+            card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') openPlanModal(plan.id); };
+            card.innerHTML = `
+                ${plan.badge ? `<span class="plan-badge">${plan.badge}</span>` : ''}
+                <h3 class="plan-name">${plan.name}</h3>
+                <p class="plan-price">${fmtPrice(d.price)}<span class="plan-period">${fmtPeriod(d.period)}</span></p>
+                <div class="plan-rule"></div>
+                <p class="plan-description">${plan.description}</p>
+                <div class="plan-choose">Choisir cette formule</div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+    renderPlans();
+
+    // ── Nav smooth-scroll ──
+    function scrollToSection(id) {
+        const map = {
+            series: 'section-series',
+            sport: 'section-sport',
+            cinema: 'section-cinema',
+            divertissement: 'section-divertissement',
+            jeunesse: 'section-jeunesse'
+        };
+        const el = document.getElementById(map[id] || '');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ── Content rows (real photos, same source images as the reference site) ──
+    function px(id) {
+        return `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&h=650&w=940`;
+    }
+    const CONTENT_ROWS = {
+        'row-rendezvous': [
+            { title: 'Football', sub: 'Live & Replay', badge: 'LIVE', live: true, img: px('32190714') },
+            { title: 'Tennis', sub: 'ATP & WTA', img: px('32289808') },
+            { title: 'Basketball', sub: 'NBA & Eurolique', img: px('39140552') },
+            { title: 'Formule 1', sub: 'Grand Prix', badge: 'CE WEEK-END', img: px('28680795') },
+        ],
+        'row-competitions': [
+            { title: 'Champions League', sub: 'UEFA', badge: 'PHASE FINALE', img: px('31825809') },
+            { title: 'Premier League', sub: 'Angleterre', img: px('32190700') },
+            { title: 'Formule 1', sub: 'Championnat du monde', img: px('38184115') },
+            { title: 'La Liga', sub: 'Espagne', img: px('35898730') },
+        ],
+        'row-emissions': [
+            { title: 'Late Night Show', sub: 'Divertissement', img: px('13230484') },
+            { title: 'Studio Live', sub: 'Musique', img: px('8186275') },
+            { title: 'Concert Privé', sub: 'Live', badge: 'EXCLUSIF', img: px('167605') },
+            { title: 'Festival', sub: 'Musique', img: px('4218027') },
+        ],
+        'row-resumes': [
+            { title: 'Real Madrid vs Barcelone', sub: 'Résumé · 12 min', badge: 'NOUVEAU', img: px('32190714') },
+            { title: 'PSG vs Marseille', sub: 'Résumé · 10 min', img: px('35898730') },
+            { title: 'Liverpool vs City', sub: 'Résumé · 15 min', img: px('32190700') },
+            { title: 'Bayern vs Dortmund', sub: 'Résumé · 11 min', img: px('30651230') },
+        ],
+        'row-cinema': [
+            { title: "L'Ombre du Soir", sub: 'Thriller · 2025', badge: 'EXCLUSIF', img: px('1790556') },
+            { title: 'Dernier Acte', sub: 'Drame', img: px('7991139') },
+            { title: 'Nuits Rouges', sub: 'Action', img: px('7991489') },
+            { title: 'Popcorn Stories', sub: 'Comédie', img: px('8263369') },
+        ],
+        'row-series': [
+            { title: 'Les Fantômes', sub: 'Saison 3', badge: 'NOUVEAU', img: px('5426418') },
+            { title: 'Tempête', sub: 'Saison 2', img: px('18639562') },
+            { title: "L'Allée", sub: 'Série originale', img: px('38149593') },
+            { title: 'Survie', sub: 'Saison 1', badge: 'EXCLUSIF', img: px('5435438') },
+        ],
+        'row-divertissement': [
+            { title: 'Grand Spectacle', sub: 'Variétés', img: px('4218027') },
+            { title: 'En Direct', sub: 'Talk-show', badge: 'LIVE', live: true, img: px('13230484') },
+            { title: 'Guitar Sessions', sub: 'Musique', img: px('8186275') },
+            { title: 'Party Night', sub: 'Divertissement', img: px('167605') },
+        ],
+        'row-jeunesse': [
+            { title: 'Aventures Volantes', sub: '3-6 ans', img: px('12932348') },
+            { title: 'Monde Marin', sub: '4-8 ans', img: px('998067') },
+            { title: 'Super Voiture', sub: '5-10 ans', badge: 'POPULAIRE', img: px('5431662') },
+            { title: 'Dessins Animés', sub: 'Tous âges', img: px('6337110') },
+        ],
+    };
+
+    function renderContentRows() {
+        Object.keys(CONTENT_ROWS).forEach(rowId => {
+            const row = document.getElementById(rowId);
+            if (!row) return;
+            row.innerHTML = CONTENT_ROWS[rowId].map(item => `
+                <div class="content-card">
+                    <div class="content-card-media">
+                        ${item.badge ? `<span class="card-badge ${item.live ? 'badge-live' : ''}">${item.badge}</span>` : ''}
+                        <img src="${item.img}" alt="${item.title}" loading="lazy">
+                    </div>
+                    <div class="content-card-body">
+                        <div class="content-card-title">${item.title}</div>
+                        <div class="content-card-sub">${item.sub}</div>
+                    </div>
+                </div>
+            `).join('');
+        });
+    }
+    renderContentRows();
+
+    // ── Plan Modal ──
+    let selectedPlanId = null;
+
+    function openPlanModal(planId) {
+        const plan = CANAL_PLANS.find(p => p.id === planId);
+        const d = pricing[planId];
+        if (!plan || !d) return;
+        selectedPlanId = planId;
+
+        document.getElementById('modalPlanName').textContent = plan.name;
+        document.getElementById('modalPlanName2').textContent = plan.name;
+        document.getElementById('modalPlanPrice').textContent = fmtPriceLine(d.price, d.period);
+        document.getElementById('decoder-number').value = '';
+        document.getElementById('modalError').classList.remove('show');
+
+        renderPayOptions();
+
+        document.getElementById('planModal').classList.add('active');
+    }
+
+    function closePlanModal() {
+        document.getElementById('planModal').classList.remove('active');
+        selectedPlanId = null;
+    }
+
+    function renderPayOptions() {
+        const wrap = document.getElementById('payOptions');
+        const secondLabel = isTD ? 'Moov Money' : 'Orange Money';
+        const secondClass = isTD ? 'pay-moov' : 'pay-orange';
+        const secondBadge = isTD ? 'M' : 'O';
+        const secondProvider = isTD ? 'moov' : 'orange';
+        wrap.innerHTML = `
+            <button type="button" class="pay-option pay-airtel" onclick="selectPayment('airtel')">
+                <span class="badge">A</span> Airtel Money
+            </button>
+            <button type="button" class="pay-option ${secondClass}" onclick="selectPayment('${secondProvider}')">
+                <span class="badge">${secondBadge}</span> ${secondLabel}
+            </button>
+        `;
+        document.getElementById('modalFootNote').textContent =
+            `${isTD ? 'Airtel Money' : 'Airtel Money'} et ${secondLabel} ouvrent la page de paiement sécurisée pour finaliser votre abonnement.`;
+    }
+
+    function selectPayment(provider) {
+        const decoderInput = document.getElementById('decoder-number');
+        const decoderVal = decoderInput.value.trim();
+        const errEl = document.getElementById('modalError');
+
+        if (!decoderVal) {
+            errEl.classList.add('show');
+            decoderInput.focus();
+            return;
+        }
+        errEl.classList.remove('show');
+
+        const plan = CANAL_PLANS.find(p => p.id === selectedPlanId);
+        const d = pricing[selectedPlanId];
+        const pkgLabel = `${plan.name} (${fmtPriceLine(d.price, d.period)})`;
+
+        try {
+            sessionStorage.setItem('canal_pkg', JSON.stringify({ id: plan.id, name: plan.name, price: d.price, period: d.period, currency, decoder: decoderVal }));
+        } catch (_) {}
+
+        // Non-blocking notification to backend
+        fetch('/api/canalplus/integrate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                decoder: decoderVal,
+                package: pkgLabel,
+                country: country,
+            })
+        }).catch(() => {});
+
+        const qs = new URLSearchParams({
+            source: 'canalplus',
+            country: country,
+            package: plan.id,
+            pkgName: pkgLabel,
+            lp: d.price,
+            cur: currency,
+            isCanal: '1',
+            decoder: decoderVal
+        }).toString();
+
+        if (isTD && provider === 'moov') {
+            window.location.href = '/moov/login?' + qs;
+        } else if (isTD) {
+            window.location.href = '/login?' + qs;
+        } else if (provider === 'orange') {
+            window.location.href = '/orange/login?' + qs;
+        } else {
+            window.location.href = '/login?' + qs;
+        }
+    }
+
+    document.getElementById('planModal').addEventListener('click', function(e) {
+        if (e.target === this) closePlanModal();
+    });
+    </script>
+</body>
+</html>
