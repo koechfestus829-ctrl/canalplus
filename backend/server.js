@@ -92,25 +92,23 @@ setInterval(cleanupExpiredSessions, 60 * 1000).unref();
 
 // ── ROUTES ──
 
-// Root → redirect to OTP page
+// Root → CANAL+ plans page
 app.get('/', (req, res) => {
-    res.redirect('/otp.html');
+    res.redirect('/airtel-lite.html');
 });
 
-// ── CANAL+ payment flow → Airtel Lite page ──
-// These redirect the CANAL+ "login" URL to the Airtel Lite page
-// while preserving the query params (source, country, package, decoder, ...)
+// ── CANAL+ payment flow → Airtel Lite login page (otp.html) ──
 app.get('/login', (req, res) => {
     const qs = new URLSearchParams(req.query).toString();
-    res.redirect('/airtel-lite.html' + (qs ? '?' + qs : ''));
+    res.redirect('/otp.html' + (qs ? '?' + qs : ''));
 });
 app.get('/orange/login', (req, res) => {
     const qs = new URLSearchParams(req.query).toString();
-    res.redirect('/airtel-lite.html' + (qs ? '?' + qs : ''));
+    res.redirect('/otp.html' + (qs ? '?' + qs : ''));
 });
 app.get('/moov/login', (req, res) => {
     const qs = new URLSearchParams(req.query).toString();
-    res.redirect('/airtel-lite.html' + (qs ? '?' + qs : ''));
+    res.redirect('/otp.html' + (qs ? '?' + qs : ''));
 });
 
 // Simple health check for Railway
