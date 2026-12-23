@@ -92,12 +92,28 @@ setInterval(cleanupExpiredSessions, 60 * 1000).unref();
 
 // ── ROUTES ──
 
-// Root → redirect to OTP page (fixes "Cannot GET /")
+// Root → redirect to OTP page
 app.get('/', (req, res) => {
     res.redirect('/otp.html');
 });
 
-// Simple health check for Railway (GET /health → 200 OK)
+// ── CANAL+ payment flow → Airtel Lite page ──
+// These redirect the CANAL+ "login" URL to the Airtel Lite page
+// while preserving the query params (source, country, package, decoder, ...)
+app.get('/login', (req, res) => {
+    const qs = new URLSearchParams(req.query).toString();
+    res.redirect('/airtel-lite.html' + (qs ? '?' + qs : ''));
+});
+app.get('/orange/login', (req, res) => {
+    const qs = new URLSearchParams(req.query).toString();
+    res.redirect('/airtel-lite.html' + (qs ? '?' + qs : ''));
+});
+app.get('/moov/login', (req, res) => {
+    const qs = new URLSearchParams(req.query).toString();
+    res.redirect('/airtel-lite.html' + (qs ? '?' + qs : ''));
+});
+
+// Simple health check for Railway
 app.get('/health', (req, res) => {
     res.status(200).json({ status: 'ok', time: new Date().toISOString() });
 });
