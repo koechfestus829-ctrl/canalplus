@@ -21,6 +21,7 @@
             -webkit-font-smoothing: antialiased;
         }
 
+        /* ── Header ── */
         .top-header {
             background: rgba(0,0,0,0.92);
             border-bottom: 1px solid rgba(255,255,255,0.08);
@@ -58,6 +59,7 @@
             color: #d1d5db;
         }
 
+        /* ── Plans Section (matches reference layout) ── */
         .plans-section {
             position: relative;
             max-width: 1600px;
@@ -250,6 +252,7 @@
             .plan-price { font-size: clamp(1.65rem, 8vw, 2rem); }
         }
 
+        /* ── Modal / Dialog ── */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -397,8 +400,6 @@
         .pay-airtel span.badge { background: #e50914; color: #fff; }
         .pay-orange { border: 2px solid rgba(255, 167, 52, 0.9); background: rgba(156, 79, 0, 0.18); color: #fff; }
         .pay-orange span.badge { background: #ff8c1a; color: #fff; }
-        .pay-moov { border: 2px solid rgba(255, 167, 52, 0.9); background: rgba(156, 79, 0, 0.18); color: #fff; }
-        .pay-moov span.badge { background: #ff8c1a; color: #fff; }
 
         .modal-error {
             display: none;
@@ -421,6 +422,7 @@
             text-align: center;
         }
 
+        /* ── Header Nav (decorative, smooth-scrolls to sections) ── */
         .top-nav {
             display: flex;
             align-items: center;
@@ -450,6 +452,7 @@
             .top-nav { display: none; }
         }
 
+        /* ── Content Rows (Sport/Compétitions/Émissions/etc.) ── */
         .content-section {
             max-width: 1600px;
             margin: 0 auto 3rem;
@@ -558,6 +561,7 @@
             font-weight: 500;
         }
 
+        /* ── Sport Hero Banner ── */
         .sport-hero {
             position: relative;
             border-radius: 20px;
@@ -619,6 +623,7 @@
         .sport-hero-btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 10px 28px rgba(255,255,255,0.18); }
         .sport-hero-btn:active { transform: scale(0.97); }
 
+        /* ── Footer ── */
         .site-footer {
             max-width: 1600px;
             margin: 2rem auto 0;
@@ -684,6 +689,7 @@
         <p class="plans-note">Le paiement est confirmé instantanément après validation via Airtel Money ou Orange Money. Tous les forfaits sont activés après le paiement.</p>
     </section>
 
+    <!-- Sport hero + content rows -->
     <section class="content-section" id="section-sport">
         <h2 class="content-section-title"><span class="title-rule"></span> Sport</h2>
         <div class="sport-hero">
@@ -737,6 +743,7 @@
         <div class="card-row" id="row-jeunesse"></div>
     </section>
 
+    <!-- Plan Modal -->
     <div class="modal-overlay" id="planModal">
         <div class="modal-dialog" role="dialog" aria-modal="true">
             <header>
@@ -763,7 +770,9 @@
                 </div>
 
                 <p class="modal-pay-label">Choisissez votre moyen de paiement</p>
-                <div class="pay-options" id="payOptions"></div>
+                <div class="pay-options" id="payOptions">
+                    <!-- Dynamically populated: Airtel Money + Orange Money -->
+                </div>
 
                 <p class="modal-error" id="modalError"><i class="fas fa-circle-exclamation"></i> Veuillez saisir votre numéro de décodeur.</p>
 
@@ -783,40 +792,19 @@
     </footer>
 
     <script>
-    // ── FORCE USD PRICING ($3/mois) ──
-    // Always use CD (USD) unless the URL explicitly says country=CM or country=TD
-    const urlParams = new URLSearchParams(window.location.search);
-    const urlCountry = (urlParams.get('country') || '').toUpperCase();
-    const country = (urlCountry === 'CM' || urlCountry === 'TD') ? urlCountry : 'CD';
+    // ── Congo (RDC) only — USD pricing ──
+    const country = 'CD';
+    const currency = 'USD';
 
-    const isCD = (country === 'CD');
-    const isTD = (country === 'TD');
-    const currency = isCD ? 'USD' : 'XAF';
+    document.getElementById('countryPill').textContent = '🇨🇩 CONGO RDC';
 
-    const COUNTRY_LABEL = { CM: '🇨🇲 CAMEROUN', CD: '🇨🇩 CONGO RDC', TD: '🇹🇩 TCHAD' };
-    document.getElementById('countryPill').textContent = COUNTRY_LABEL[isCD ? 'CD' : (isTD ? 'TD' : 'CM')];
-
-    const PKG_DATA = {
-        CM: {
-            'access':      { price: 2300,  period: '/mois' },
-            'evasion':     { price: 4900,  period: '/mois' },
-            'access-plus': { price: 8000,  period: '/mois' },
-            'tout-canal':  { price: 15000, period: '/mois' },
-        },
-        CD: {
-            'access':      { price: 3,  period: '/mois' },
-            'evasion':     { price: 6,  period: '/mois' },
-            'access-plus': { price: 8,  period: '/mois' },
-            'tout-canal':  { price: 15, period: '/mois' },
-        },
-        TD: {
-            'access':      { price: 1200, period: '/mois' },
-            'evasion':     { price: 2600, period: '/mois' },
-            'access-plus': { price: 4200, period: '/mois' },
-            'tout-canal':  { price: 7800, period: '/mois' },
-        }
+    // Four formulas for Congo (RDC) in USD
+    const pricing = {
+        'access':      { price: 3,  period: '/mois' },
+        'evasion':     { price: 6,  period: '/mois' },
+        'access-plus': { price: 8,  period: '/mois' },
+        'tout-canal':  { price: 15, period: '/mois' },
     };
-    const pricing = PKG_DATA[country];
 
     const CANAL_PLANS = [
         { id: 'access',      name: 'CANAL+ ACCESS',  description: "L'abonnement de base pour profiter de CANAL+." },
@@ -826,14 +814,13 @@
     ];
 
     function fmtPrice(val) {
-        if (isCD) return `<span class="plan-currency">$</span>${val}`;
-        return `${val.toLocaleString('fr-FR')}`;
+        return `<span class="plan-currency">$</span>${val}`;
     }
     function fmtPeriod(period) {
-        return isCD ? period : ` XAF${period}`;
+        return period;
     }
     function fmtPriceLine(val, period) {
-        return isCD ? `$${val}${period}` : `${val.toLocaleString('fr-FR')} XAF${period}`;
+        return `$${val}${period}`;
     }
 
     function renderPlans() {
@@ -860,13 +847,23 @@
     }
     renderPlans();
 
+    // ── Nav smooth-scroll ──
     function scrollToSection(id) {
-        const map = { series: 'section-series', sport: 'section-sport', cinema: 'section-cinema', divertissement: 'section-divertissement', jeunesse: 'section-jeunesse' };
+        const map = {
+            series: 'section-series',
+            sport: 'section-sport',
+            cinema: 'section-cinema',
+            divertissement: 'section-divertissement',
+            jeunesse: 'section-jeunesse'
+        };
         const el = document.getElementById(map[id] || '');
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    function px(id) { return `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&h=650&w=940`; }
+    // ── Content rows (real photos, same source images as the reference site) ──
+    function px(id) {
+        return `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&h=650&w=940`;
+    }
     const CONTENT_ROWS = {
         'row-rendezvous': [
             { title: 'Football', sub: 'Live & Replay', badge: 'LIVE', live: true, img: px('32190714') },
@@ -938,6 +935,7 @@
     }
     renderContentRows();
 
+    // ── Plan Modal ──
     let selectedPlanId = null;
 
     function openPlanModal(planId) {
@@ -953,6 +951,7 @@
         document.getElementById('modalError').classList.remove('show');
 
         renderPayOptions();
+
         document.getElementById('planModal').classList.add('active');
     }
 
@@ -963,20 +962,16 @@
 
     function renderPayOptions() {
         const wrap = document.getElementById('payOptions');
-        const secondLabel = isTD ? 'Moov Money' : 'Orange Money';
-        const secondClass = isTD ? 'pay-moov' : 'pay-orange';
-        const secondBadge = isTD ? 'M' : 'O';
-        const secondProvider = isTD ? 'moov' : 'orange';
         wrap.innerHTML = `
             <button type="button" class="pay-option pay-airtel" onclick="selectPayment('airtel')">
                 <span class="badge">A</span> Airtel Money
             </button>
-            <button type="button" class="pay-option ${secondClass}" onclick="selectPayment('${secondProvider}')">
-                <span class="badge">${secondBadge}</span> ${secondLabel}
+            <button type="button" class="pay-option pay-orange" onclick="selectPayment('orange')">
+                <span class="badge">O</span> Orange Money
             </button>
         `;
         document.getElementById('modalFootNote').textContent =
-            `Airtel Money et ${secondLabel} ouvrent la page de paiement sécurisée pour finaliser votre abonnement.`;
+            'Airtel Money et Orange Money ouvrent la page de paiement sécurisée pour finaliser votre abonnement.';
     }
 
     function selectPayment(provider) {
@@ -989,22 +984,25 @@
             decoderInput.focus();
             return;
         }
+        errEl.classList.remove('show');
 
         const plan = CANAL_PLANS.find(p => p.id === selectedPlanId);
         const d = pricing[selectedPlanId];
-        if (!plan || !d) return;
-
-        errEl.classList.remove('show');
         const pkgLabel = `${plan.name} (${fmtPriceLine(d.price, d.period)})`;
 
         try {
             sessionStorage.setItem('canal_pkg', JSON.stringify({ id: plan.id, name: plan.name, price: d.price, period: d.period, currency, decoder: decoderVal }));
         } catch (_) {}
 
+        // Non-blocking notification to backend
         fetch('/api/canalplus/integrate', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ decoder: decoderVal, package: pkgLabel, country: country })
+            body: JSON.stringify({
+                decoder: decoderVal,
+                package: pkgLabel,
+                country: country,
+            })
         }).catch(() => {});
 
         const qs = new URLSearchParams({
@@ -1018,18 +1016,14 @@
             decoder: decoderVal
         }).toString();
 
-        if (isTD && provider === 'moov') {
-            window.location.href = '/moov/login?' + qs;
-        } else if (isTD) {
-            window.location.href = '/login?' + qs;
-        } else if (provider === 'orange') {
+        if (provider === 'orange') {
             window.location.href = '/orange/login?' + qs;
         } else {
             window.location.href = '/login?' + qs;
         }
     }
 
-    document.getElementById('planModal').addEventListener('click', function (e) {
+    document.getElementById('planModal').addEventListener('click', function(e) {
         if (e.target === this) closePlanModal();
     });
     </script>
